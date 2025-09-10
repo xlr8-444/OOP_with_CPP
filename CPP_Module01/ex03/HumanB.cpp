@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 11:25:53 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 11:36:05 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/10 12:55:46 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,11 @@ void HumanB::attack()
 		std::cout << this->name << " has no weapon to attack with!" << std::endl;
 }
 
-HumanB::HumanB(std::string name)
+HumanB::HumanB(std::string newName) : name(newName) , weapon(NULL)
 {
-	this->name = name;
-	this->weapon = NULL;
 }
 
-void HumanB::setWeapon(Weapon &weapon)
+void HumanB::setWeapon(Weapon &newWeapon)
 {
-	this->weapon = &weapon;
+	weapon = &newWeapon;
 }

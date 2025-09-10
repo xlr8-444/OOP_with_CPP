@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 10:45:22 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 11:41:47 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/10 12:53:26 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ class HumanA
 		std::string name;
 		Weapon &weapon;
 	public :
-		HumanA(const std::string& n, Weapon& w) : name(n), weapon(w) {}
+		HumanA(const std::string& n, Weapon& w);
 		void attack();
 };
 

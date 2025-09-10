@@ -6,7 +6,7 @@
 #    By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/10 10:43:12 by mouarar           #+#    #+#              #
-#    Updated: 2025/09/10 10:45:07 by mouarar          ###   ########.fr        #
+#    Updated: 2025/09/10 13:06:25 by mouarar          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,7 @@ $(NAME) : $(OBJS)
 	@clear
 	@./$(NAME)
 	
-$(OBJS_DIR)/%.o : %.cpp
+$(OBJS_DIR)/%.o : %.cpp HumanA.hpp HumanB.hpp Weapon.hpp
 	@mkdir -p $(OBJS_DIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) -c $< -o $@

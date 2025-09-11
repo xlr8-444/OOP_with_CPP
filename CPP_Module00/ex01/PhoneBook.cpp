@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 09:06:49 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/09 11:20:22 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/11 08:46:14 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,20 +44,14 @@ void Contact::displayContact() const {
     std::cout << "Darkest Secret: " << darkestSecret << std::endl;
 }
 
-void AskForValidInput(std::string& input, const std::string& fieldName)
-{
-    if (input.empty())
-    {
-        std::cout << Color::RED << "Please enter a valid " << Color::YELLOW 
-                  << fieldName << Color::RED << " : " << Color::RESET;
-        std::getline(std::cin, input);
-    }
-}
+
 
 
 std::string Contact::getFirstName() const { return firstName; }
 std::string Contact::getLastName() const { return lastName; }
 std::string Contact::getNickname() const { return nickname; }
+
+
 
 
 // / PhoneBook:: means "this belongs to PhoneBook class"
@@ -66,35 +60,19 @@ std::string Contact::getNickname() const { return nickname; }
 // These functions have names:
 //          Member functions = functions that belong to a class
 //          Methods = another name for member functions (same thing)
-void PhoneBook::addContact()
+bool PhoneBook::addContact()
 {
+    
     std::string first_name, last_name, nickname, phone_number, darkest_secret;
-    
-    std::cout << Color::CYAN << "Enter the first_name : " << Color::RESET;
-    std::getline(std::cin, first_name);
-    AskForValidInput(first_name, "first name");
-    
-    std::cout << Color::CYAN << "Enter last_name : " << Color::RESET;
-    std::getline(std::cin, last_name);
-    AskForValidInput(last_name, "last name");
-    
-    std::cout << Color::CYAN << "Enter nickname : " << Color::RESET;
-    std::getline(std::cin, nickname);
-    AskForValidInput(nickname, "nickname");
-    
-    std::cout << Color::CYAN << "Enter phone_number : " << Color::RESET;
-    std::getline(std::cin, phone_number);
-    AskForValidInput(phone_number, "phone number");
-    
-    std::cout << Color::CYAN << "Enter the darkest_secret : " << Color::RESET;
-    std::getline(std::cin, darkest_secret);
-    AskForValidInput(darkest_secret, "darkest secret");
-    
+    if (!addFirstName(first_name) || !addLastName(last_name) || !addNickname(nickname) \
+        || !addPhoneNumber(phone_number) || !addDarkestSecret(darkest_secret))
+        return false;
     contacts[index].setContact(first_name, last_name, nickname, phone_number, darkest_secret);
     index = (index + 1) % 8;
     std::cout << Color::GREEN << "Contact added successfully!" << Color::RESET << std::endl;
     if (count < 8)
         count++;
+    return true;
 }
 
 static std::string formatField(std::string str) {
@@ -103,10 +81,10 @@ static std::string formatField(std::string str) {
     return str;
 }
 
-void PhoneBook::searchContacts() const {
+bool PhoneBook::searchContacts() const {
     if (count == 0) {
         std::cout << Color::CYAN << "PhoneBook is empty." <<  Color::RESET <<  std::endl;
-        return;
+        return true;
     }
     // Print table
     std::cout << std::setw(10) << "Index" << "|"
@@ -122,12 +100,18 @@ void PhoneBook::searchContacts() const {
     }
 
     std::cout << "Enter index to view details: ";
+    if (std::cin.eof()) {
+        return false;
+    }
     int idx;
     if (!(std::cin >> idx)) {
+        if (std::cin.eof()) {
+            return false;
+        }
         std::cin.clear();
         std::cin.ignore(10000, '\n');
         std::cout << Color::CYAN << "Invalid input." <<  Color::RESET <<  std::endl;
-        return;
+        return true;
     }
     std::cin.ignore();
 
@@ -137,26 +121,5 @@ void PhoneBook::searchContacts() const {
     } else {
         contacts[idx].displayContact();
     }
-}
-
-
-int main()
-{
-    PhoneBook phoneBook;
-	std::string command;
-	while (1)
-	{
-		std:: cout << "enter your commands->> ";
-		std::getline(std::cin, command);
-        if (command == "ADD") {
-            phoneBook.addContact();
-        } else if (command == "SEARCH") {
-            phoneBook.searchContacts();
-        } else if (command == "EXIT") {
-            break;
-        }
-		else
-			std:: cout << Color::RED << "Invalid command" << Color::RESET << std:: endl;
-	}
-	std:: cout << Color::GREEN << "Goodbye!" << Color::RESET << std:: endl;
+    return (true);
 }

@@ -6,12 +6,12 @@
 #    By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/12 11:48:27 by mouarar           #+#    #+#              #
-#    Updated: 2025/05/13 10:03:26 by mouarar          ###   ########.fr        #
+#    Updated: 2025/09/11 08:46:47 by mouarar          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 OBJS_DIR = objs
-SRC = PhoneBook.cpp
+SRC = PhoneBook.cpp main.cpp AddInfo.cpp
 OBJS = $(SRC:%.cpp=$(OBJS_DIR)/%.o)
 
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
@@ -35,9 +35,9 @@ $(NAME) : $(OBJS)
 	@echo "$(BLUE)Linking....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
 	@clear
-	@./$(NAME)
+	# @./$(NAME)
 	
-$(OBJS_DIR)/%.o : %.cpp PhoneBook.hpp
+$(OBJS_DIR)/%.o : %.cpp PhoneBook.hpp FtProto.hpp Contact.hpp
 	@mkdir -p $(OBJS_DIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) -c $< -o $@

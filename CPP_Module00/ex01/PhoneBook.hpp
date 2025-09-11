@@ -6,14 +6,15 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 11:39:34 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/09 11:47:00 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/11 08:34:43 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHONEBOOK_HPP
 # define PHONEBOOK_HPP
 
-# include "./Contact.hpp"
+
+# include "FtProto.hpp"
 # include <iomanip>  // for setw
 
 namespace Color {
@@ -34,8 +35,8 @@ private:
 
 public:
     PhoneBook();  // constructor
-    void addContact();    // add a new contact
-    void searchContacts() const;  // list + ask for index
+    bool addContact();    // add a new contact
+    bool searchContacts() const;  // list + ask for index
 };
 
 #endif

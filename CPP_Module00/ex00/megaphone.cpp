@@ -6,12 +6,14 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/12 11:45:00 by mouarar           #+#    #+#             */
-/*   Updated: 2025/05/12 16:22:51 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/21 10:55:16 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-
+/*
+The << operator is called the stream insertion operator
+*/
 std::string ToUpperCase(std::string str)
 {
 	for(size_t i = 0; i < str.length(); i++)
@@ -34,6 +36,6 @@ int main (int ac, char **av)
 		std:: cout << "\n";
 		return (0);
 	}
-	std:: cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl;
+	std:: cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << "\n";
 	return (1);
 }

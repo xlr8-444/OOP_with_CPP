@@ -6,7 +6,7 @@
 #    By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/12 11:48:27 by mouarar           #+#    #+#              #
-#    Updated: 2025/05/27 10:19:36 by mouarar          ###   ########.fr        #
+#    Updated: 2025/09/22 10:15:45 by mouarar          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,8 +14,8 @@ OBJS_DIR = objs
 SRC = megaphone.cpp
 OBJS = $(SRC:%.cpp=$(OBJS_DIR)/%.o)
 
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98
-CPP = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXX = c++
 NAME = megaphone
 
 #text color

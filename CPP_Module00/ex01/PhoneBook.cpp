@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 09:06:49 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/11 08:46:14 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/22 10:08:27 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,11 @@ void Contact::setContact(std::string f, std::string l, std::string n, std::strin
 
 
 void Contact::displayContact() const {
-    std::cout << "First Name: " << firstName << std::endl;
-    std::cout << "Last Name: " << lastName << std::endl;
-    std::cout << "Nickname: " << nickname << std::endl;
-    std::cout << "Phone Number: " << phoneNumber << std::endl;
-    std::cout << "Darkest Secret: " << darkestSecret << std::endl;
+    std::cout << "First Name: " << firstName << "\n";
+    std::cout << "Last Name: " << lastName << "\n";
+    std::cout << "Nickname: " << nickname << "\n";
+    std::cout << "Phone Number: " << phoneNumber << "\n";
+    std::cout << "Darkest Secret: " << darkestSecret << "\n";
 }
 
 
@@ -61,15 +61,14 @@ std::string Contact::getNickname() const { return nickname; }
 //          Member functions = functions that belong to a class
 //          Methods = another name for member functions (same thing)
 bool PhoneBook::addContact()
-{
-    
-    std::string first_name, last_name, nickname, phone_number, darkest_secret;
-    if (!addFirstName(first_name) || !addLastName(last_name) || !addNickname(nickname) \
-        || !addPhoneNumber(phone_number) || !addDarkestSecret(darkest_secret))
+{ 
+    std::string firstName, lastName, nickName, phoneNumber, darkestSecret;
+    if (!addFirstName(firstName) || !addLastName(lastName) || !addNickname(nickName) \
+        || !addPhoneNumber(phoneNumber) || !addDarkestSecret(darkestSecret))
         return false;
-    contacts[index].setContact(first_name, last_name, nickname, phone_number, darkest_secret);
+    contacts[index].setContact(firstName, lastName, nickName, phoneNumber, darkestSecret);
     index = (index + 1) % 8;
-    std::cout << Color::GREEN << "Contact added successfully!" << Color::RESET << std::endl;
+    std::cout << Color::GREEN << "Contact added successfully!" << Color::RESET << "\n";
     if (count < 8)
         count++;
     return true;
@@ -83,41 +82,55 @@ static std::string formatField(std::string str) {
 
 bool PhoneBook::searchContacts() const {
     if (count == 0) {
-        std::cout << Color::CYAN << "PhoneBook is empty." <<  Color::RESET <<  std::endl;
+        std::cout << Color::CYAN << "PhoneBook is empty." <<  Color::RESET <<  "\n";
         return true;
     }
     // Print table
     std::cout << std::setw(10) << "Index" << "|"
               << std::setw(10) << "First Name" << "|"
               << std::setw(10) << "Last Name" << "|"
-              << std::setw(10) << "Nickname" << std::endl;
+              << std::setw(10) << "Nickname" << "\n";
 
     for (int i = 0; i < count; i++) {
         std::cout << std::setw(10) << i << "|"
                   << std::setw(10) << formatField(contacts[i].getFirstName()) << "|"
                   << std::setw(10) << formatField(contacts[i].getLastName()) << "|"
-                  << std::setw(10) << formatField(contacts[i].getNickname()) << std::endl;
+                  << std::setw(10) << formatField(contacts[i].getNickname()) << "\n";
     }
 
     std::cout << "Enter index to view details: ";
-    if (std::cin.eof()) {
+    std::string input;
+    if (!std::getline(std::cin, input)) {
         return false;
     }
-    int idx;
-    if (!(std::cin >> idx)) {
-        if (std::cin.eof()) {
-            return false;
+    if (input.empty()) {
+    std::cout << Color::CYAN << "Invalid input." << Color::RESET << "\n";
+    return true;
+    }
+    int idx = 0;
+    bool isValid = true;
+    
+    for (size_t i = 0; i < input.length(); i++) {
+        if (i == 0 && input[i] == '+')
+            continue ;
+        if (!std::isdigit(input[i])) {
+            isValid = false;
+            break;
         }
-        std::cin.clear();
-        std::cin.ignore(10000, '\n');
-        std::cout << Color::CYAN << "Invalid input." <<  Color::RESET <<  std::endl;
+    }
+    if (isValid && !input.empty()) {
+        if (input.length() > 2)  // check for overflow
+        {
+            std::cout << Color::CYAN << "Index out of range." <<  Color::RESET <<  "\n";  
+            return true;
+        }
+        idx = std::stoi(input); // convert string to int
+    } else {
+        std::cout << Color::CYAN << "Invalid input." << Color::RESET << "\n";
         return true;
     }
-    std::cin.ignore();
-
     if (idx < 0 || idx >= count) {
-        std::cout << Color::CYAN << "Index out of range." <<  Color::RESET <<  std::endl;
-        
+        std::cout << Color::CYAN << "Index out of range." <<  Color::RESET <<  "\n";  
     } else {
         contacts[idx].displayContact();
     }

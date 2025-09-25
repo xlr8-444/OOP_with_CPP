@@ -6,7 +6,7 @@
 #    By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/12 11:48:27 by mouarar           #+#    #+#              #
-#    Updated: 2025/09/11 08:46:47 by mouarar          ###   ########.fr        #
+#    Updated: 2025/09/22 10:18:33 by mouarar          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,8 +14,8 @@ OBJS_DIR = objs
 SRC = PhoneBook.cpp main.cpp AddInfo.cpp
 OBJS = $(SRC:%.cpp=$(OBJS_DIR)/%.o)
 
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98
-CPP = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXX = c++
 NAME = PhoneBook
 
 #text color
@@ -32,15 +32,14 @@ RESET	= \033[0m
 all : $(NAME)
 
 $(NAME) : $(OBJS)
-	@echo "$(BLUE)Linking....$(YELLOW)$<$(RESET)"
-	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
+	@echo "$(BLUE)Linking....$(YELLOW) $< $(RESET)"
+	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 	@clear
-	# @./$(NAME)
 	
 $(OBJS_DIR)/%.o : %.cpp PhoneBook.hpp FtProto.hpp Contact.hpp
 	@mkdir -p $(OBJS_DIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
-	@$(CPP) $(CPPFLAGS) -c $< -o $@
+	@$(CXX) $(CXXFLAGS) -c $< -o $@
 	
 	
 fclean : clean

@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 08:13:47 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/11 08:36:52 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/09/22 09:37:04 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int main()
         	    if (!phoneBook.searchContacts())
 		    	return 1;
         	} else if (command == "EXIT") {
-        	    	std:: cout << Color::GREEN << "Goodbye!" << Color::RESET << std:: endl;;
+        	    	std:: cout << Color::GREEN << "Goodbye!" << Color::RESET << std:: endl; return 0;
         	} else if (std::cin.eof()) { // Handle EOF (Ctrl+D)
         	    return 1;
         	}

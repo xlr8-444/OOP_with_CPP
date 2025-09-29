@@ -81,57 +81,54 @@ static std::string formatField(std::string str) {
 }
 
 bool PhoneBook::searchContacts() const {
-    if (count == 0) {
-        std::cout << Color::CYAN << "PhoneBook is empty." <<  Color::RESET <<  "\n";
-        return true;
-    }
-    // Print table
     std::cout << std::setw(10) << "Index" << "|"
               << std::setw(10) << "First Name" << "|"
               << std::setw(10) << "Last Name" << "|"
               << std::setw(10) << "Nickname" << "\n";
-
+    if (count == 0) {
+        std::cout << "\n" << Color::CYAN << "PhoneBook is empty." <<  Color::RESET <<  "\n";
+        return true;
+    }
     for (int i = 0; i < count; i++) {
         std::cout << std::setw(10) << i << "|"
                   << std::setw(10) << formatField(contacts[i].getFirstName()) << "|"
                   << std::setw(10) << formatField(contacts[i].getLastName()) << "|"
                   << std::setw(10) << formatField(contacts[i].getNickname()) << "\n";
     }
-
-    std::cout << "Enter index to view details: ";
+    std::cout << "Enter index to view details (0 <= index < " << count << "): ";
     std::string input;
     if (!std::getline(std::cin, input)) {
         return false;
     }
     if (input.empty()) {
-    std::cout << Color::CYAN << "Invalid input." << Color::RESET << "\n";
-    return true;
+        std::cout << Color::CYAN << "Invalid input." << Color::RESET << "\n";
+        return true;
     }
     int idx = 0;
     bool isValid = true;
     
     for (size_t i = 0; i < input.length(); i++) {
-        if (i == 0 && input[i] == '+')
-            continue ;
         if (!std::isdigit(input[i])) {
             isValid = false;
             break;
         }
     }
     if (isValid && !input.empty()) {
-        if (input.length() > 2)  // check for overflow
+        if (input.length() > 1)  // check for overflow
         {
-            std::cout << Color::CYAN << "Index out of range." <<  Color::RESET <<  "\n";  
+            std::cout << Color::CYAN << "Invalid input." <<  Color::RESET <<  "\n";  
             return true;
         }
-        idx = std::stoi(input); // convert string to int
-    } else {
+    idx = atoi(input.c_str()); // convert string to int
+    }
+    else {
         std::cout << Color::CYAN << "Invalid input." << Color::RESET << "\n";
         return true;
     }
     if (idx < 0 || idx >= count) {
-        std::cout << Color::CYAN << "Index out of range." <<  Color::RESET <<  "\n";  
-    } else {
+        std::cout << Color::CYAN << "Invalid input." <<  Color::RESET <<  "\n";  
+    }
+    else {
         contacts[idx].displayContact();
     }
     return (true);

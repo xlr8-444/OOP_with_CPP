@@ -12,9 +12,18 @@
 
 #include "./PhoneBook.hpp"
 
+bool isPrintable(const std::string& str) {
+	for (size_t i = 0; i < str.length(); ++i) {
+		if (!std::isprint((int)str[i])) {
+			return false;
+		}
+	}
+	return true;
+}
+
 bool AskForValidInput(std::string& input, const std::string& fieldName)
 {
-    if (input.empty())
+    while (input.empty() || !isPrintable(input))
     {
         std::cout << Color::RED << "Please enter a valid " << Color::YELLOW 
                   << fieldName << Color::RED << " : " << Color::RESET;

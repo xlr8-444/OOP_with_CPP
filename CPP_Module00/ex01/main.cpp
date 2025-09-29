@@ -18,8 +18,13 @@ int main()
 	std::string command;
 	while (1)
 	{
-		std:: cout << "enter your commands->> ";
-		std::getline(std::cin, command);
+			std:: cout << "enter your commands->> (ADD, SEARCH, EXIT) : ";
+			std::getline(std::cin, command);
+			if (!isPrintable(command))
+			{
+				std::cout << Color::RED << "Invalid command" << Color::RESET << "\n";
+				continue;
+			}
         	if (command == "ADD") {
         	    if (!phoneBook.addContact())
 			return 1;
@@ -31,8 +36,8 @@ int main()
         	} else if (std::cin.eof()) { // Handle EOF (Ctrl+D)
         	    return 1;
         	}
-		else
-			std:: cout << Color::RED << "Invalid command" << Color::RESET << std:: endl;
+			else
+				std:: cout << Color::RED << "Invalid command" << Color::RESET << std:: endl;
 	}
 	return 0;
 }

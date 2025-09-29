@@ -16,6 +16,7 @@
 
 # include "FtProto.hpp"
 # include <iomanip>  // for setw
+#include <cstdlib>
 
 namespace Color {
     const std::string RED     = "\033[31m";

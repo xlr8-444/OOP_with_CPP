@@ -21,5 +21,5 @@ bool addNickname(std::string& nickname);
 bool addPhoneNumber(std::string& phone_number);
 bool addDarkestSecret(std::string& darkest_secret);
 bool AskForValidInput(std::string& input, const std::string& fieldName);
-
+bool isPrintable(const std::string& str);
 #endif

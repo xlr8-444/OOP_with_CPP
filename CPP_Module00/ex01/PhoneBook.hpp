@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/09 11:39:34 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/11 08:34:43 by mouarar          ###   ########.fr       */
+/*   Created: 2025/10/05 10:59:06 by mouarar           #+#    #+#             */
+/*   Updated: 2025/10/05 11:03:09 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 
 # include "FtProto.hpp"
 # include <iomanip>  // for setw
-#include <cstdlib>
+# include <cstdlib>
 
 namespace Color {
     const std::string RED     = "\033[31m";
@@ -33,7 +33,6 @@ private:
     Contact contacts[8];  // fixed array of 8
     int count;            // how many contacts added
     int index;            // current index to replace
-
 public:
     PhoneBook();  // constructor
     bool addContact();    // add a new contact

@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 08:27:14 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 09:32:00 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:10:36 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ class Zombie
 		std::string name;
 	public:
 		void announce( void );
-		Zombie(std::string name);    // Parameterized constructor
+		Zombie(std::string zombieName);    // Parameterized constructor
 		~Zombie();                   // Destructor
 };
 

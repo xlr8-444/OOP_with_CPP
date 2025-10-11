@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 08:13:47 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/29 11:39:49 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/05 10:48:26 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,7 @@ int main()
 	while (1)
 	{
 		std:: cout << "enter your commands->> (ADD, SEARCH, EXIT) : ";
-		std::getline(std::cin, command);
-		if (std::cin.eof())
+		if (!std::getline(std::cin, command))
 			return 1;
 		if (!isPrintable(command))
 		{
@@ -34,10 +33,10 @@ int main()
         	    if (!phoneBook.searchContacts())
 		    	return 1;
         	} else if (command == "EXIT") {
-        	    	std:: cout << Color::GREEN << "Goodbye!" << Color::RESET << std:: endl; return 0;
+        	    	std:: cout << Color::GREEN << "Goodbye!" << Color::RESET << "\n"; return 0;
         	}
 		else
-			std:: cout << Color::RED << "Invalid command" << Color::RESET << std:: endl;
+			std:: cout << Color::RED << "Invalid command" << Color::RESET << "\n";
 	}
 	return 0;
 }

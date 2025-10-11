@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 10:55:42 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 12:42:16 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:16:53 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ Weapon::~Weapon()
 
 }
 
-Weapon::Weapon(std::string type)
+Weapon::Weapon(std::string WeaponType)
 {
-	this->type = type;
+	type = WeaponType;
 }
 
 /*
@@ -33,10 +33,10 @@ while the `const` at the end ensures that the method does not modify the object 
 
 const std::string& Weapon::getType() const
 {
-	return this->type;
+	return type;
 }
 
-void Weapon::setType(const std::string& type )
+void Weapon::setType(const std::string& WeaponType )
 {
-	this->type = type;
+	type = WeaponType;
 }

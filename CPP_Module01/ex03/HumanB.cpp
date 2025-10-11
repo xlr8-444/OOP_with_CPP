@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 11:25:53 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 12:55:46 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:20:31 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 void HumanB::attack()
 {
-	if (this->weapon)
-		std::cout << this->name << " attacks with their " << this->weapon->getType() << std::endl;
+	if (weapon)
+		std::cout << name << " attacks with their " << weapon->getType() << "\n";
 	else
-		std::cout << this->name << " has no weapon to attack with!" << std::endl;
+		std::cout << name << " has no weapon to attack with!" << "\n";
 }
 
 HumanB::HumanB(std::string newName) : name(newName) , weapon(NULL)

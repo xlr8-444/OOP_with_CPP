@@ -6,14 +6,14 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 08:20:19 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/21 11:11:42 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/05 10:13:45 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./PhoneBook.hpp"
 
 bool isPrintable(const std::string& str) {
-	for (size_t i = 0; i < str.length(); ++i) {
+	for (size_t i = 0; i < str.length(); i++) {
 		if (!std::isprint((int)str[i])) {
 			return false;
 		}

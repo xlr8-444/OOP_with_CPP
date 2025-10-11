@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 09:06:49 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/22 10:08:27 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/05 10:55:28 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,15 +44,9 @@ void Contact::displayContact() const {
     std::cout << "Darkest Secret: " << darkestSecret << "\n";
 }
 
-
-
-
 std::string Contact::getFirstName() const { return firstName; }
 std::string Contact::getLastName() const { return lastName; }
 std::string Contact::getNickname() const { return nickname; }
-
-
-
 
 // / PhoneBook:: means "this belongs to PhoneBook class"
 // this function called a member function of the PhoneBook class and it 
@@ -119,7 +113,7 @@ bool PhoneBook::searchContacts() const {
             std::cout << Color::CYAN << "Invalid input." <<  Color::RESET <<  "\n";  
             return true;
         }
-    idx = atoi(input.c_str()); // convert string to int
+        idx = atoi(input.c_str()); // convert string to int
     }
     else {
         std::cout << Color::CYAN << "Invalid input." << Color::RESET << "\n";

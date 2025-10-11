@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 08:58:18 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 09:31:51 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:08:28 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ this is a pointer that points to the current object.
 Every object has access to its own address through this.
 */
 
-Zombie::Zombie(std::string name)
+Zombie::Zombie(std::string zombieName)
 {
-    this->name = name;
+    name = zombieName;
     std::cout << name << " is created." << std::endl;
 }
 

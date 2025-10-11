@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 13:06:41 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 14:04:53 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:26:01 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int main(int ac, char **av)
 {
 	if (ac != 4)
 	{
-		std::cout << "Error: Invalid number of arguments." << std::endl;
+		std::cout << "Error: Invalid number of arguments." << "\n";
 		return 1;
 	}
 	std::string fileName = av[1];
@@ -24,19 +24,20 @@ int main(int ac, char **av)
 	std::string s2 = av[3];
 	if (s1.empty() || s2.empty() || fileName.empty())
 	{
-		std::cout << "Error: Arguments cannot be empty." << std::endl;
+		std::cout << "Error: Arguments cannot be empty." << "\n";
 		return 1;
 	}
 	std::ifstream input(fileName.c_str());
 	if (!input)
 	{
-		std::cout << "Error: Could not open file " << fileName << std::endl;
+		std::cout << "Error: Could not open file " << fileName << "\n";
 		return 1;
 	}
 	std::ofstream output((fileName + ".replace").c_str());
 	if (!output) {
-	    std::cerr << "Error: could not create output file\n";
-	    return 1;
+		input.close();
+		std::cerr << "Error: could not create output file\n";
+		return 1;
 	}
 	std::string str;
 	while(std::getline(input, str))
@@ -49,7 +50,7 @@ int main(int ac, char **av)
 			pos += s2.length();
 		}
 		if (!input.eof())
-			output << str << std::endl;
+			output << str << "\n";
 		else
 			output << str ;
 	}

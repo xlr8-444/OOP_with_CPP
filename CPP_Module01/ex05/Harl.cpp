@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 08:51:32 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/11 09:10:39 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:35:17 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,8 @@ void Harl::complain( std::string level )
     std::string levels[] = {"DEBUG", "INFO", "WARNING", "ERROR"};
     int i = 0;
     while (i < 4) {
-        if (levels[i] == level) {
+        if (levels[i] == level)
+        {
             (this->*LevelAction[i])();
             return;
         }

@@ -6,7 +6,7 @@
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 08:31:15 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/10 14:12:47 by mouarar          ###   ########.fr       */
+/*   Updated: 2025/10/08 09:06:00 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,6 @@ Zombie* newZombie( std::string name )
 {
 	Zombie* z = new(std::nothrow) Zombie(name); // Use nothrow to handle memory allocation failure
 	if (!z)
-	{
-		std::cout << "Memory allocation failed!" << std::endl;
 		return NULL;
-	}
 	return z;
 }

@@ -14,7 +14,7 @@
 
 const int Fixed::FractionBit = 8;
 
-Fixed::Fixed() : rawBit(0)
+Fixed::Fixed() : rawValue(0)
 {
     std::cout << "Default constructor called\n" ;
 }
@@ -25,22 +25,21 @@ std::ostream &operator<<(std::ostream &os, const Fixed &light)
     return (os);
 }
 
-
-
-Fixed::Fixed(int num) : rawBit(num << FractionBit)
+Fixed::Fixed(const int num) : rawValue(num << FractionBit)
 {
     std::cout << "Int constructor called\n" ;
 }
 
-Fixed::Fixed(float num) : rawBit(roundf(num * (1 << FractionBit)))
+Fixed::Fixed(const float num) : rawValue(roundf(num * (1 << FractionBit)))
 {
     std::cout << "Float constructor called\n" ;
 }
 
 
-Fixed::Fixed(const Fixed &other) : rawBit(other.rawBit)
+Fixed::Fixed(const Fixed &other) 
 {
     std::cout << "Copy constructor called\n" ;
+    *this = other;
 }
 
 Fixed::~Fixed()
@@ -50,30 +49,30 @@ Fixed::~Fixed()
 
 int Fixed::getRawBits() const
 {
-    // std::cout << "getRawBits member function called\n" ;
-    return (rawBit);
+    std::cout << "getRawBits member function called\n" ;
+    return (rawValue);
 }
 
 void Fixed::setRawBits( int const raw )
 {
     std::cout << "setRawBits member function called\n" ;
-    rawBit = raw;
+    rawValue = raw;
 }
 
 Fixed &Fixed::operator=(const Fixed &other)
 {
     if (this != &other)
-        rawBit = other.rawBit;
+        rawValue = other.rawValue;
     std::cout << "Copy assignment operator called\n" ;
     return (*this);
 }
 
 float Fixed::toFloat( void ) const
 {
-    return ((float)rawBit / (1 <<FractionBit));
+    return ((float)rawValue / (1 <<FractionBit));
 }
 
 int Fixed::toInt( void ) const
 {
-    return (rawBit >> FractionBit);
+    return (rawValue >> FractionBit);
 }

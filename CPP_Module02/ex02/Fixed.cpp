@@ -14,7 +14,7 @@
 
 const int Fixed::FractionBit = 8;
 
-Fixed::Fixed() : rawBit(0)
+Fixed::Fixed() : rawValue(0)
 {
     std::cout << "Default constructor called\n" ;
 }
@@ -25,20 +25,17 @@ std::ostream &operator<<(std::ostream &os, const Fixed &light)
     return (os);
 }
 
-
-
-Fixed::Fixed(int num) : rawBit(num << FractionBit)
+Fixed::Fixed(int num) : rawValue(num << FractionBit)
 {
     std::cout << "Int constructor called\n" ;
 }
 
-Fixed::Fixed(float num) : rawBit(roundf(num * (1 << FractionBit)))
+Fixed::Fixed(float num) : rawValue(roundf(num * (1 << FractionBit)))
 {
     std::cout << "Float constructor called\n" ;
 }
 
-
-Fixed::Fixed(const Fixed &other) : rawBit(other.rawBit)
+Fixed::Fixed(const Fixed &other) : rawValue(other.rawValue)
 {
     std::cout << "Copy constructor called\n" ;
 }
@@ -50,126 +47,136 @@ Fixed::~Fixed()
 
 int Fixed::getRawBits() const
 {
-    // std::cout << "getRawBits member function called\n" ;
-    return (rawBit);
+    std::cout << "getRawBits member function called\n" ;
+    return (rawValue);
 }
 
 void Fixed::setRawBits( int const raw )
 {
     std::cout << "setRawBits member function called\n" ;
-    rawBit = raw;
+    rawValue = raw;
 }
 
 Fixed &Fixed::operator=(const Fixed &other)
 {
     if (this != &other)
-        rawBit = other.rawBit;
+        rawValue = other.rawValue;
     std::cout << "Copy assignment operator called\n" ;
     return (*this);
 }
 
 float Fixed::toFloat( void ) const
 {
-    return ((float)rawBit / (1 <<FractionBit));
+    return ((float)rawValue / (1 <<FractionBit));
 }
 
 int Fixed::toInt( void ) const
 {
-    return (rawBit >> FractionBit);
+    return (rawValue >> FractionBit);
 }
 
 
 bool Fixed::operator>(const Fixed &other) const
 {
-    return (rawBit > other.rawBit);
+    return (rawValue > other.rawValue);
 }
 
 bool Fixed::operator<(const Fixed &other) const
 {
-    return (rawBit < other.rawBit);
+    return (rawValue < other.rawValue);
 }
 
 bool Fixed::operator<=(const Fixed &other) const
 {
-    return (rawBit <= other.rawBit);
+    return (rawValue <= other.rawValue);
 }
 
 bool Fixed::operator>=(const Fixed &other) const
 {
-    return (rawBit >= other.rawBit);
+    return (rawValue >= other.rawValue);
 }
 
 bool Fixed::operator==(const Fixed &other) const
 {
-    return (rawBit == other.rawBit);
+    return (rawValue == other.rawValue);
 }
 
 bool Fixed::operator!=(const Fixed &other) const
 {
-    return (rawBit != other.rawBit);
+    return (rawValue != other.rawValue);
 }
 
 Fixed Fixed::operator+(const Fixed &other) const
 {
-    return Fixed(toFloat() + other.toFloat());
-}
-
-Fixed Fixed::operator*(const Fixed &other) const
-{
-    return Fixed(toFloat() * other.toFloat());
+    return Fixed(this->toFloat() + other.toFloat());
 }
 
 Fixed Fixed::operator-(const Fixed &other) const
 {
-    return Fixed(toFloat() - other.toFloat());
+    return Fixed(this->toFloat() - other.toFloat());
+}
+
+Fixed Fixed::operator*(const Fixed &other) const
+{
+    return Fixed(this->toFloat() * other.toFloat());
 }
 
 Fixed Fixed::operator/(const Fixed &other) const
 {
-    return Fixed(toFloat() / other.toFloat());
+    return Fixed(this->toFloat() / other.toFloat());
 }
 
-Fixed Fixed::operator++()
+Fixed &Fixed::operator++()
 {
-    return rawBit++;
+    rawValue++;
+    return (*this);
 }
 
 Fixed Fixed::operator++(int)
 {
-    Fixed  a = rawBit;
-    rawBit++;
+    Fixed  a = *this;
+    rawValue++;
     return (a);
 }
 
-Fixed Fixed::operator--()
+Fixed &Fixed::operator--()
 {
-    return rawBit--;
+    rawValue--;
+    return (*this);
 }
 
 Fixed Fixed::operator--(int)
 {
-    Fixed  a = rawBit;
-    rawBit--;
+    Fixed  a = *this;
+    rawValue--;
     return (a);
-}
-
-
-const Fixed &Fixed::min(const Fixed &a,const Fixed &b) 
-{
-    return((a > b) ? b : a);
 }
 
 Fixed &Fixed::min( Fixed &a, Fixed &b) 
 {
-    return((a.rawBit > b.rawBit) ? b : a);
+    if (a > b)
+        return b;
+    return a;
+}
+
+const Fixed &Fixed::min(const Fixed &a,const Fixed &b) 
+{
+    if (a > b)
+        return b;
+    return a;
 }
 
 Fixed &Fixed::max( Fixed &a, Fixed &b) 
 {
-    return((a.rawBit > b.rawBit) ? a : b);
+    if (a > b)
+        return a;
+    return b;
 }
 
 const Fixed &Fixed::max(const Fixed &a,const Fixed &b)
 {
-    return((a > b) ? a : b);
+    if (a > b)
+        return a;
+    return b;
 }
+

@@ -18,7 +18,7 @@
 class Fixed
 {
 private : 
-    int rawBit;
+    int rawValue;
     static const int FractionBit;
 public : 
     Fixed();
@@ -27,7 +27,6 @@ public :
     ~Fixed();
     int getRawBits() const;
     void setRawBits( int const raw );
-    
 };
 
 #endif

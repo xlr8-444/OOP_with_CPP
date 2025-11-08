@@ -19,18 +19,18 @@
 class Fixed
 {
 private : 
-    int rawBit;
+    int rawValue;
     static const int FractionBit;
 public : 
     Fixed();
-    Fixed(int num);
-    Fixed(float num);
+    Fixed(const int num);
+    Fixed(const float num);
+    float toFloat( void ) const;
     Fixed(const Fixed &other);
     Fixed &operator=(const Fixed &other);
     ~Fixed();
     int getRawBits() const;
     void setRawBits( int const raw );
-    float toFloat( void ) const;
     int toInt( void ) const;
     
 };

@@ -34,17 +34,16 @@ all : $(NAME)
 $(NAME) : $(OBJS)
 	@echo "$(BLUE)Linking....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
-	@clear
 	
 $(OBJS_DIR)/%.o : %.cpp Fixed.hpp
 	@mkdir -p $(OBJS_DIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
 	
-	
 fclean : clean
 	@echo "$(RED)Cleaning up executable...$(RESET)"
 	@rm -f $(NAME)
+
 clean :
 	@echo "$(RED)Cleaning up object file...$(RESET)"
 	@rm -rf $(OBJS_DIR)

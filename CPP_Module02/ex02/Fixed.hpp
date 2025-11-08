@@ -19,7 +19,7 @@
 class Fixed
 {
 private : 
-    int rawBit;
+    int rawValue;
     static const int FractionBit;
 public : 
     Fixed();
@@ -44,10 +44,10 @@ public :
     Fixed operator/(const Fixed &other)const ;
     Fixed operator*(const Fixed &other)const ;
     
-    Fixed Fixed::operator++();
-    Fixed Fixed::operator++(int);
-    Fixed Fixed::operator--();
-    Fixed Fixed::operator--(int);
+    Fixed &operator++();
+    Fixed operator++(int);
+    Fixed &operator--();
+    Fixed operator--(int);
 
     static const Fixed &min(const Fixed &a,const Fixed &b) ;
     static Fixed &min(Fixed &a, Fixed &b) ;

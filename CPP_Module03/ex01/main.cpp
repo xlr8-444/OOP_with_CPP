@@ -12,14 +12,21 @@
 
 #include "ScavTrap.hpp"
 
-int main()
-{
-ClapTrap a("Alpha");
-ScavTrap b("Bravo");
+int main() {
 
-a.attack("enemy1");
-b.attack("enemy2");
-b.guardGate();
-b.takeDamage(5);
-	return 0;
+    ClapTrap clap("clap");
+
+    ScavTrap scav("clap");
+    
+    clap.attack("target1");
+    clap.takeDamage(5);
+    clap.beRepaired(3);
+    
+    scav.attack("target2");        // Uses ScavTrap's attack (overridden)
+    scav.takeDamage(30);           // Uses ClapTrap's takeDamage (inherited)
+    scav.beRepaired(20);           // Uses ClapTrap's beRepaired (inherited)
+    scav.guardGate();              // ScavTrap's unique function
+    
+
+    return 0;
 }

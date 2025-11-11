@@ -12,53 +12,73 @@
 
 #include "FragTrap.hpp"
 
+ClapTrap::ClapTrap(const ClapTrap &other)
+{
+	std::cout << "ClapTrap copy constructor called" << std::endl;
+	*this = other;
+}
+
+ClapTrap &ClapTrap::operator=(const ClapTrap &other)
+{
+	std::cout << "ClapTrap copy assignment operator called" << std::endl;
+	if (this != &other)
+	{
+		this->name = other.name;
+		this->hitPoints = other.hitPoints;
+		this->energyPoints = other.energyPoints;
+		this->attackDamage = other.attackDamage;
+	}
+	return *this;
+}
+
 ClapTrap::ClapTrap(std::string name) : name(name), hitPoints(10), energyPoints(10), attackDamage(0) {
-    std::cout << BROWN << "ClapTrap " << RESET << name << BROWN << " has been created!" << RESET << std::endl;
+    std::cout << "ClapTrap " << name << " has been created!" << std::endl;
 }
 
 ClapTrap::~ClapTrap() {
-    std::cout << PURPLE << "ClapTrap " << RESET << name <<  PURPLE << " has been destroyed!" << RESET << std::endl;
+    std::cout << "ClapTrap " << name << " has been destroyed!" << std::endl;
 }
 
 void ClapTrap::attack(const std::string& target)
 {
     if (energyPoints > 0 && hitPoints > 0)
     {
-	energyPoints--;
-	std::cout << BLUE << "ClapTrap " << RESET << name << BLUE << " attacks " << RESET << target << BLUE 
-	<<  ", causing " << RESET << attackDamage << BLUE << " points of damage!" << RESET<< std::endl;
+		energyPoints--;
+		if (energyPoints < 0)
+	    	energyPoints = 0;
+		std::cout << "ClapTrap "  << name << " attacks "  << target <<  ", causing "  << attackDamage << " points of damage!" << std::endl;
     }
     else  if (energyPoints == 0)
-	std::cout << YELLOW << "ClapTrap " << RESET << name << YELLOW << " cannot attack he has no energy points left!" << RESET << std::endl;
-    else
-	std::cout << YELLOW << "ClapTrap " << RESET << name << YELLOW << " cannot attack he has no hit points left!" << RESET << std::endl;
+		std::cout << "ClapTrap " << name << " cannot attack he has no energy points left!" << std::endl;
+    else if (hitPoints == 0)
+		std::cout << "ClapTrap " << name << " cannot attack he has no hit points left!" << std::endl;
 }
 
 void ClapTrap::takeDamage(unsigned int amount)
 {
-    if (hitPoints > 0)
+    if (energyPoints > 0 && hitPoints > 0)
     {
-	hitPoints -= amount;
-	if (hitPoints < 0)
-	    hitPoints = 0;
-	std::cout << RED << "ClapTrap " << RESET << name << RED << " takes " << RESET << amount << RED << " points of damage."<< '\n' 
-		<< "Remaining hit points are : " RESET << hitPoints << std::endl;
+		hitPoints -= amount;
+		if (hitPoints < 0)
+	    	hitPoints = 0;
+		std::cout << "ClapTrap "  << name << " takes "  << amount << " points of damage." << '\n' << "Remaining hit points are : " << hitPoints << std::endl;
     }
     else
-	std::cout << YELLOW << "ClapTrap " << RESET << name <<  YELLOW << " can't take more damage he has 0 hit points left!" << RESET << std::endl;
+		std::cout << "ClapTrap " << name << " can't take damage" << std::endl;
 }
 
 void ClapTrap::beRepaired(unsigned int amount)
 {
     if (energyPoints > 0 && hitPoints > 0)
     {
-	energyPoints--;
-	hitPoints += amount;
-	std::cout <<  GREEN << "ClapTrap " << RESET << name <<  GREEN << " is repaired by " << RESET << amount << GREEN  << " points."
-		<< '\n' << "Remaining hit points are : " << RESET << hitPoints << std::endl;
+		energyPoints--;
+		if (energyPoints < 0)
+	    	energyPoints = 0;
+		hitPoints += amount;
+		std::cout << "ClapTrap "  << name << " is repaired by "  << amount << " points." << '\n' << "Remaining hit points are : "  << hitPoints << std::endl;
     }
     else if (energyPoints == 0)
-	std::cout << YELLOW << "ClapTrap " << RESET << name << YELLOW << " cannot be repaired he has no energy points left!" << RESET<< std::endl;
-    else
-	std::cout << YELLOW << "ClapTrap " << RESET << name << YELLOW << " cannot be repaired he has no hit points left!" << RESET << std::endl;
+		std::cout << "ClapTrap " << name << " cannot be repaired he has no energy points left!" << std::endl;
+    else if (hitPoints == 0)
+		std::cout << "ClapTrap " << name << " cannot be repaired he has no hit points left!" << std::endl;
 }

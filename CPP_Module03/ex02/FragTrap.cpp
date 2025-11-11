@@ -12,20 +12,34 @@
 
 #include "FragTrap.hpp"
 
+
+FragTrap::FragTrap(const FragTrap &other) : ClapTrap(other)
+{
+	std::cout << "FragTrap copy constructor called" << std::endl;
+}
+
+FragTrap &FragTrap::operator=(const FragTrap &other)
+{
+	std::cout << "FragTrap copy assignment operator called" << std::endl;
+	if (this != &other)
+		ClapTrap::operator=(other);
+	return (*this);
+}
+
 FragTrap::FragTrap(const std::string& name) : ClapTrap(name)
 {
 	hitPoints = 100;
 	energyPoints = 100;
 	attackDamage = 30;
-	std::cout << BROWN << "FragTrap " << RESET << name << BROWN << " has been created!" << RESET << std::endl;
+	std::cout << "FragTrap " << name << " has been created!" << std::endl;
 }
 
 FragTrap::~FragTrap()
 {
-	std::cout << PURPLE << "FragTrap " << RESET << name <<  PURPLE << " has been destroyed!" << RESET << std::endl;
+	std::cout << "FragTrap " << name << " has been destroyed!" << std::endl;
 }
 
 void FragTrap::highFivesGuys(void)
 {
-	std::cout << GREEN << "FragTrap " << RESET << name <<  GREEN << " is requesting a high five!" << RESET << std::endl;
+	std::cout << "FragTrap " << name << " is requesting a high five!" << std::endl;
 }

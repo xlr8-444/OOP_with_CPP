@@ -15,11 +15,4 @@
 
 int main()
 {
-ClapTrap a("Alpha");
-FragTrap b("Bravo");
-
-a.attack("enemy1");
-b.attack("enemy2");
-b.highFivesGuys();
-	return 0;
 }

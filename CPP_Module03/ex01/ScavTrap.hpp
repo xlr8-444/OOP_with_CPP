@@ -15,16 +15,13 @@
 #include "ClapTrap.hpp"
 
 
-/*
-: public ClapTrap → makes ScavTrap a derived class of ClapTrap.
-using ClapTrap::ClapTrap; → lets ScavTrap use the same constructor(s) as ClapTrap
-using ClapTrap::~ClapTrap; → makes ScavTrap automatically use ClapTrap’s destructor.
-but // Destructor is automatically inherited, no need to declare it
-*/
+
 class ScavTrap : public ClapTrap {
 public :
 	ScavTrap(const std::string& name);   // Constructor (calls ClapTrap inside ScavTrap.cpp)
 	~ScavTrap();                  // Destructor
+	ScavTrap &operator=(const ScavTrap &other);
+	ScavTrap(const ScavTrap &other);
 	void attack(const std::string& target);
 	void guardGate();
 };

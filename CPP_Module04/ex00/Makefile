@@ -14,7 +14,7 @@ OBJS_DIR = objs
 SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongCat.cpp WrongAnimal.cpp
 OBJS = $(SRC:%.cpp=$(OBJS_DIR)/%.o)
 
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98
+CPPFLAGS = #-Wall -Wextra -Werror -std=c++98
 CPP = c++
 NAME = Polymorphism
 

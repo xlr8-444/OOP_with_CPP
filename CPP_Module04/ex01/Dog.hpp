@@ -14,13 +14,19 @@
 #define DOG_HPP
 
 #include "Animal.hpp"
+#include "Brain.hpp"
 
 class Dog : public Animal {
+private:
+    Brain *brain; // composition : Dog has/own a Brain object
 public:
 	Dog();
-	// Dog(const std::string& name);
+	Dog(const Dog &other);
+	Dog &operator=(const Dog &other);
 	~Dog();
 	void makeSound() const ;
+	void setIdea(int idx, const std::string &idea);
+	std::string getIdea(int idx) const;
 };
 
 #endif

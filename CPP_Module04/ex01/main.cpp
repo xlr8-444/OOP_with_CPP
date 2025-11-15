@@ -15,18 +15,35 @@
 #include "Animal.hpp"
 #include "WrongAnimal.hpp"
 #include "WrongCat.hpp"
+
 int main()
 {
-const WrongAnimal* meta = new WrongAnimal();
-const Animal* j = new Dog();
-const WrongAnimal* i = new WrongCat();
-std::cout << j->getType() << " " << std::endl;
-std::cout << i->getType() << " " << std::endl;
-i->makeSound(); //will output the cat sound!
-j->makeSound();
-meta->makeSound();
-delete meta;
-delete j;
-delete i;
-return 0;
+	int n = 4;
+	Animal *animals[n];
+    std::cout << "--- Creating animals ---" << std::endl;
+	for (int i = 0; i < n; ++i)
+	{
+		if (i < (n / 2))
+			animals[i] = new Dog();
+		else
+			animals[i] = new Cat();
+	}
+
+	std::cout << "--- Deleting animals ---" << std::endl;
+	for (int i = 0; i < n; ++i)
+		delete animals[i];
+
+	std::cout << "--- Deep copy test ---" << std::endl;
+	Dog dog1;
+	dog1.setIdea(0, "Chase the ball");
+	Dog dog2 = dog1;
+	std::cout << "dog1 idea[0]: " << dog1.getIdea(0) << std::endl;
+	std::cout << "dog2 idea[0]: " << dog2.getIdea(0) << std::endl;
+
+	dog1.setIdea(0, "Eat food");
+	std::cout << "After modifying dog1:" << std::endl;
+	std::cout << "dog1 idea[0]: " << dog1.getIdea(0) << std::endl;
+	std::cout << "dog2 idea[0]: " << dog2.getIdea(0) << std::endl;
+
+	return 0;
 }

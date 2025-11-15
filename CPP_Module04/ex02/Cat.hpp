@@ -1,21 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Brain.hpp                                          :+:      :+:    :+:   */
+/*   Cat.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 08:52:31 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/13 08:52:43 by mouarar          ###   ########.fr       */
+/*   Created: 2025/09/12 08:32:01 by mouarar           #+#    #+#             */
+/*   Updated: 2025/09/12 09:55:42 by mouarar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef BRAIN_HPP
-#define BRAIN_HPP
-#include <iostream>
-#include <string>
-class Brain
-{
+#ifndef CAT_HPP
+#define CAT_HPP
+
+#include "Animal.hpp"
+#include "Brain.hpp"
+
+class Cat : public Animal {
 private:
-    std::string ideas[100];
+    Brain *brain;
 public:
+	Cat();
+	Cat(const Cat &other);
+	Cat &operator=(const Cat &other);
+	~Cat();
+	void makeSound() const ;
+};
+
+#endif

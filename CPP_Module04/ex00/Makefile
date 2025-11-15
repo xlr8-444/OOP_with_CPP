@@ -14,7 +14,7 @@ OBJS_DIR = objs
 SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongCat.cpp WrongAnimal.cpp
 OBJS = $(SRC:%.cpp=$(OBJS_DIR)/%.o)
 
-CPPFLAGS = #-Wall -Wextra -Werror -std=c++98
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98
 CPP = c++
 NAME = Polymorphism
 
@@ -34,7 +34,6 @@ all : $(NAME)
 $(NAME) : $(OBJS)
 	@echo "$(BLUE)Linking....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
-	@clear
 	
 $(OBJS_DIR)/%.o : %.cpp Animal.hpp Dog.hpp Cat.hpp WrongAnimal.hpp WrongCat.hpp
 	@mkdir -p $(OBJS_DIR)
@@ -45,6 +44,7 @@ $(OBJS_DIR)/%.o : %.cpp Animal.hpp Dog.hpp Cat.hpp WrongAnimal.hpp WrongCat.hpp
 fclean : clean
 	@echo "$(RED)Cleaning up executable...$(RESET)"
 	@rm -f $(NAME)
+
 clean :
 	@echo "$(RED)Cleaning up object file...$(RESET)"
 	@rm -rf $(OBJS_DIR)

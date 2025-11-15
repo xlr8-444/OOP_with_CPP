@@ -12,18 +12,46 @@
 
 #include "Dog.hpp"
 
-// Dog::Dog(const std::string& name) : Animal(name) {
-//     std::cout << "Dog " << type << " was born" << std::endl;
-// }
+Dog::Dog() : Animal("Dog") {
+    brain = new Brain();
+    std::cout << "Dog default constructor called" << std::endl;
+}
+
+Dog::Dog(const Dog &other) : Animal(other) {
+    brain = new Brain(*other.brain);
+    std::cout << "Dog copy constructor called" << '\n';
+}
+
+Dog &Dog::operator=(const Dog &other)
+{
+    std::cout << "Dog copy assignment operator called" << "\n";
+    if (this != &other)
+    {
+        Animal::operator=(other);
+        if (brain)
+            delete brain;
+        brain = new Brain(*other.brain);
+    }
+    return (*this);
+}
 
 void Dog::makeSound() const {
-    std::cout << "Woof! Woof! i'm " << type << std::endl;
+    std::cout << type << " said Woof! Woof!" << std::endl;
 }
 
 Dog::~Dog() {
-    std::cout << type << " dead" << std::endl;
+    delete brain;
+    std::cout << type << " destroyed" << std::endl;
 }
 
-Dog::Dog() : Animal("Dog") {
-    std::cout << type << " was born" << std::endl;
+void Dog::setIdea(int idx, const std::string &idea)
+{
+    if (idx < 0 || idx >= 100) return;
+    brain->setIdea(idx, idea);
+}
+
+std::string Dog::getIdea(int idx) const
+{
+    if (idx < 0 || idx >= 100) return std::string();
+    return brain->getIdea(idx);
 }

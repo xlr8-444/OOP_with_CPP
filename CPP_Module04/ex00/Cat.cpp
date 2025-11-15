@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   Cat.cpp                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 08:39:11 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/12 10:14:34 by mouarar          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "Cat.hpp"
 
@@ -20,7 +9,7 @@ Cat::Cat(const Cat &other) : Animal(other) {
     std::cout << "Cat copy constructor called" << '\n';
 }
 
-Cat &Cat::operator=(const Cat &other){
+Cat &Cat::operator=(const Cat &other) {
     std::cout << "Cat copy assignment operator called" << "\n";
     if (this != &other)
         Animal::operator=(other);
@@ -28,9 +17,9 @@ Cat &Cat::operator=(const Cat &other){
 }
 
 void Cat::makeSound() const {
-	std::cout << "meaow! meaow! i'm " << type << std::endl;
+	std::cout  << type << " said meaow! meaow!" << std::endl;
 }
 
 Cat::~Cat() {
-    std::cout << "Cat type " << type << " was destroyed" << std::endl;
+    std::cout << type << " destroyed" << std::endl;
 }

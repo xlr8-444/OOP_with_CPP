@@ -11,12 +11,12 @@
 # **************************************************************************** #
 
 OBJS_DIR = objs
-SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongCat.cpp WrongAnimal.cpp
+SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp WrongCat.cpp WrongAnimal.cpp
 OBJS = $(SRC:%.cpp=$(OBJS_DIR)/%.o)
 
 CPPFLAGS = -Wall -Wextra -Werror -std=c++98
 CPP = c++
-NAME = Polymorphism
+NAME = Brain
 
 #text color
 BLACK  	= \033[30m
@@ -34,9 +34,8 @@ all : $(NAME)
 $(NAME) : $(OBJS)
 	@echo "$(BLUE)Linking....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) $(OBJS) -o $(NAME)
-	@clear
 	
-$(OBJS_DIR)/%.o : %.cpp Animal.hpp Dog.hpp Cat.hpp WrongAnimal.hpp WrongCat.hpp
+$(OBJS_DIR)/%.o : %.cpp Animal.hpp Dog.hpp Cat.hpp Brain.hpp WrongAnimal.hpp WrongCat.hpp
 	@mkdir -p $(OBJS_DIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CPP) $(CPPFLAGS) -c $< -o $@

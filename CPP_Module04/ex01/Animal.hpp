@@ -13,27 +13,19 @@
 #ifndef ANIMAL_HPP
 #define ANIMAL_HPP
 
-/*
-What is a base class?
-	A base class is the parent class in inheritance.
-What is a derived class?
-	A derived class is the child class that inherits from the base
-What is a base pointer?
-	A base pointer is simply a pointer of type base class, but it can point to objects of derived classes.
-Animal* a;     // base pointer (can point to any Animal or child of Animal)
-Dog d("Rex");
-a = &d;        // base pointer now points to a Dog
-*/
 #include <iostream>
+#include <string>
 
 class Animal {
 protected :
     std::string type;
 public:
-	Animal(); // default constructor
+	Animal();
 	Animal(const std::string& name);
-	virtual ~Animal(); // virtual destructor
-	virtual void makeSound() const ; // Adding a pure virtual function	
+	Animal(const Animal &other);
+	Animal &operator=(const Animal &other);
+	virtual ~Animal();
+	virtual void makeSound() const ;
 	std::string getType() const ;
 };
 

@@ -1,19 +1,8 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   Dog.cpp                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 08:33:04 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/12 10:58:21 by mouarar          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "Dog.hpp"
 
 Dog::Dog() : Animal("Dog") {
-    std::cout << type << " was created" << std::endl;
+    std::cout << "Dog default constructor called" << std::endl;
 }
 
 Dog::Dog(const Dog &other) : Animal(other) {
@@ -29,7 +18,7 @@ Dog &Dog::operator=(const Dog &other)
 }
 
 void Dog::makeSound() const {
-    std::cout << "Woof! Woof! i'm " << type << std::endl;
+    std::cout << type <<" said Woof! Woof!" << std::endl;
 }
 
 Dog::~Dog() {

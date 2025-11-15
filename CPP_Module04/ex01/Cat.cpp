@@ -12,18 +12,33 @@
 
 #include "Cat.hpp"
 
-// Cat::Cat(const std::string& name) : Animal(name) {
-//     std::cout << "Cat " << type << " was born" << std::endl;
-// }
+Cat::Cat() : Animal("Cat") {
+    brain = new Brain();
+    std::cout << "Cat default constructor called" << std::endl;
+}
+
+Cat::Cat(const Cat &other) : Animal(other) {
+    brain = new Brain(*other.brain);
+    std::cout << "Cat copy constructor called" << '\n';
+}
+
+Cat &Cat::operator=(const Cat &other) {
+    std::cout << "Cat copy assignment operator called" << "\n";
+    if (this != &other)
+    {
+        Animal::operator=(other);
+        if (brain)
+            delete brain;
+        brain = new Brain(*other.brain);
+    }
+    return (*this);
+}
 
 void Cat::makeSound() const {
-	std::cout << "meaow! meaow! i'm " << type << std::endl;
+	std::cout  << type << " said meaow! meaow!" << std::endl;
 }
 
 Cat::~Cat() {
-    std::cout << type << " dead" << std::endl;
-}
-
-Cat::Cat() : Animal("Cat") {
-    std::cout << type << " was born" << std::endl;
+    delete brain;
+    std::cout << type << " destroyed" << std::endl;
 }

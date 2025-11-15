@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   Animal.cpp                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mouarar <mouarar@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 08:44:39 by mouarar           #+#    #+#             */
-/*   Updated: 2025/09/12 10:13:26 by mouarar          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "Animal.hpp"
 
@@ -18,7 +7,7 @@ Animal::Animal() {
 }
 
 Animal::Animal(const std::string& name) : type(name){
-    std::cout << "Animal parameterized constructor called for " << type << " called" << std::endl;
+    std::cout << "Animal parameterized constructor for " << type << " called" << std::endl;
 }
 
 Animal::Animal(const Animal &other)
@@ -40,10 +29,9 @@ Animal::~Animal() {
 }
 
 void Animal::makeSound() const {
-    std::cout << "Some sound..." << std::endl;
+    std::cout << "Sound..." << std::endl;
 }
 
 std::string Animal::getType() const {
 	return type;
 }
-

@@ -14,11 +14,15 @@
 #define CAT_HPP
 
 #include "Animal.hpp"
+#include "Brain.hpp"
 
 class Cat : public Animal {
+private:
+    Brain *brain; // composition : Cat has/own a Brain object
 public:
 	Cat();
-	// Cat(const std::string& name);
+	Cat(const Cat &other);
+	Cat &operator=(const Cat &other);
 	~Cat();
 	void makeSound() const ;
 };

@@ -33,7 +33,7 @@ int main()
 	for (int i = 0; i < n; ++i)
 		delete animals[i];
 
-	std::cout << "--- Deep copy test ---" << std::endl;
+	std::cout << "--- Deep/shallow copy test ---" << std::endl;
 	Dog dog1;
 	dog1.setIdea(0, "Chase the ball");
 	Dog dog2 = dog1;

@@ -4,9 +4,13 @@ Form::Form() : name("unknown"), isIsSigned(false), gradeToSign(150), gradeToExec
     std::cout << "Default constructor for Form called" << std::endl;
 }
 
-Form::Form(const std::string &name, int gradeToSign, int gradeToExecute)
-    : name(name), isIsSigned(false), gradeToSign(gradeToSign), gradeToExecute(gradeToExecute) {
+Form::Form(const std::string &name, int gradeToSign, int gradeToExecute) : 
+    name(name), isIsSigned(false), gradeToSign(gradeToSign), gradeToExecute(gradeToExecute) {
     std::cout << "Parameterized constructor for Form " << name << " called" << std::endl;
+    if (gradeToSign < 1 || gradeToExecute < 1)
+        throw GradeTooHighException();
+    else if (gradeToSign > 150 || gradeToExecute > 150)
+        throw GradeTooLowException();
 }
 
 Form::Form(const Form &other)
@@ -51,12 +55,12 @@ std::ostream &operator<<(std::ostream &os, const Form &form) {
     else
         os << "No" << std::endl;
     os << "Grade required to sign: " << form.getGradeToSign() << std::endl;
-    os << "Grade required to execute: " << form.getGradeToExecute() << std::endl;
+    os << "Grade required to execute: " << form.getGradeToExecute();
     return os;
 }
 
-void Form::beSigned(Bureaucrat &Bureaucrat) {
-    if (Bureaucrat.getGrade() <= getGradeToSign())
+void Form::beSigned(const Bureaucrat &bureaucrat) {
+    if (bureaucrat.getGrade() <= getGradeToSign())
         isIsSigned = true;
     else
         throw GradeTooLowException();

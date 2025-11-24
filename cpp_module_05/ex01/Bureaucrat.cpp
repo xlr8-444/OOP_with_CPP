@@ -1,11 +1,16 @@
 #include "Bureaucrat.hpp"
-
+#include "Form.hpp"
 Bureaucrat::Bureaucrat() : name("unknown"), grade(150) {
     std::cout << "Default constructor for Bureaucrat called" << std::endl;
 }
 
-Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name), grade(grade) {
+Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name) {
     std::cout << "Parameterized constructor for Bureaucrat " << name << " called" << std::endl;
+    if (grade < 1)
+        throw GradeTooHighException();
+    else if (grade > 150)
+        throw GradeTooLowException();
+    this->grade = grade;
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat &other) : name(other.name), grade(other.grade) {

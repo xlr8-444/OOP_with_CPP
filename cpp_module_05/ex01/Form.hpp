@@ -1,8 +1,9 @@
 #ifndef FORM_HPP
 #define FORM_HPP
+
 #include <string>
 #include <iostream>
-
+#include "Bureaucrat.hpp" // Include Bureaucrat header for beSigned method
 class Bureaucrat;// Forward declaration
 
 class Form {
@@ -21,7 +22,7 @@ class Form {
         bool getIsSigned() const;
         int getGradeToSign() const;
         int getGradeToExecute() const;
-        void beSigned(const Bureaucrat &Bureaucrat);// use const reference
+        void beSigned(const Bureaucrat &bureaucrat);// use const reference
         class GradeTooHighException : public std::exception {
             public :
                 const char *what() const throw() {

@@ -9,7 +9,7 @@ CYAN   	= \033[36m
 WHITE  	= \033[37m
 RESET	= \033[0m
 
-SRC  = Bureaucrat.cpp main.cpp AForm.cpp
+SRC  = Bureaucrat.cpp main.cpp AForm.cpp ShrubberyCreationForm.cpp
 
 OBJ = $(SRC:%.cpp=$(OBJDIR)/%.o)
 OBJDIR = obj
@@ -22,7 +22,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	@$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-$(OBJDIR)/%.o : %.cpp Bureaucrat.hpp AForm.hpp
+$(OBJDIR)/%.o : %.cpp Bureaucrat.hpp AForm.hpp ShrubberyCreationForm.hpp
 	@mkdir -p $(OBJDIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@

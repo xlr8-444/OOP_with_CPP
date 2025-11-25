@@ -1,5 +1,5 @@
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 Bureaucrat::Bureaucrat() : name("unknown"), grade(150) {
     std::cout << "Default constructor for Bureaucrat called" << std::endl;
 }
@@ -71,5 +71,15 @@ void Bureaucrat::signForm(AForm &form) {
     catch(const std::exception& e)
     {
         std::cerr << name << " couldn't sign " << form.getName() << " because " << e.what() << std::endl;
+    }
+}
+
+void Bureaucrat::executeForm(AForm const &form) const {
+    try {
+        form.execute(*this);
+        std::cout << "Bureaucrat : " << name << " executed " << form.getName() << std::endl;
+    }
+    catch (std::exception &ex) {
+        std::cout << "Bureaucrat : " << name << " couldn't execute " << form.getName() << " because " << ex.what() << std::endl;
     }
 }

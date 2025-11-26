@@ -1,20 +1,20 @@
 
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), target("default") {
-    std::cout << "ShrubberyCreationForm default constructor called" << std::endl;
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), target("unkonwn") {
+    std::cout << "default constructor for ShrubberyCreationForm has ben called" << std::endl;
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target) : AForm("ShrubberyCreationForm", 145, 137), target(target) {
-    std::cout << "ShrubberyCreationForm parameterized constructor called" << std::endl;
+    std::cout << "ShrubberyCreationForm parameterized constructor has been called" << std::endl;
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm & other) : AForm(other), target(other.target) {
-    std::cout << "ShrubberyCreationForm copy constructor called" << std::endl;
+    std::cout << "copy constructor for ShrubberyCreationForm has been called" << std::endl;
 }
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm & other) {
-    std::cout << "ShrubberyCreationForm copy assignment operator called" << std::endl;
+    std::cout << "copy assignment operator for ShrubberyCreationForm has been called" << std::endl;
     if (this != &other) {
         AForm::operator=(other);
         this->target = other.target;
@@ -34,34 +34,34 @@ void ShrubberyCreationForm::execute(Bureaucrat const &executor) const {
         if (!outPutFile) {
             throw std::runtime_error("Failed to open file");
         }
-        outPutFile << R"SHRUB(                                                         .
-                                              .         ;  
-                 .              .              ;%     ;;   
-                   ,           ,                :;%  %;   
-                    :         ;                   :;%;'     .,   
-           ,.        %;     %;            ;        %;'    ,;
-             ;       ;%;  %%;        ,     %;    ;%;    ,%'
-              %;       %;%;      ,  ;       %;  ;%;   ,%;' 
-               ;%;      %;        ;%;        % ;%;  ,%;'
-                `%;.     ;%;     %;'         `;%%;.%;'
-                 `:;%.    ;%%. %@;        %; ;@%;%'
-                    `:%;.  :;bd%;          %;@%;'
-                      `@%:.  :;%.         ;@@%;'   
-                        `@%.  `;@%.      ;@@%;         
-                          `@%%. `@%%    ;@@%;        
-                            ;@%. :@%%  %@@%;       
-                              %@bd%%%bd%%:;     
-                                #@%%%%%:;;
-                                %@@%%%::;
-                                %@@@%(o);  . '         
-                                %@@@o%;:(.,'         
-                            `.. %@@@o%::;         
-                               `)@@@o%::;         
-                                %@@(o)::;        
-                               .%@@@@%::;         
-                               ;%@@@@%::;.          
-                              ;%@@@@%%:;;;. 
-                          ...;%@@@@@%%:;;;;,..)SHRUB" << std::endl;
+        outPutFile << "                                                         .\n\
+                                              .         ;  \n\
+                 .              .              ;%     ;;   \n\
+                   ,           ,                :;%  %;   \n\
+                    :         ;                   :;%;'     .,   \n\
+           ,.        %;     %;            ;        %;'    ,;\n\
+             ;       ;%;  %%;        ,     %;    ;%;    ,%'\n\
+              %;       %;%;      ,  ;       %;  ;%;   ,%;' \n\
+               ;%;      %;        ;%;        % ;%;  ,%;'\n\
+                `%;.     ;%;     %;'         `;%%;.%;'\n\
+                 `:;%.    ;%%. %@;        %; ;@%;%'\n\
+                    `:%;.  :;bd%;          %;@%;'\n\
+                      `@%:.  :;%.         ;@@%;'   \n\
+                        `@%.  `;@%.      ;@@%;         \n\
+                          `@%%. `@%%    ;@@%;        \n\
+                            ;@%. :@%%  %@@%;       \n\
+                              %@bd%%%bd%%:;     \n\
+                                #@%%%%%:;;\n\
+                                %@@%%%::;\n\
+                                %@@@%(o);  . '         \n\
+                                %@@@o%;:(.,'         \n\
+                            `.. %@@@o%::;         \n\
+                               `)@@@o%::;         \n\
+                                %@@(o)::;        \n\
+                               .%@@@@%::;         \n\
+                               ;%@@@@%::;.          \n\
+                              ;%@@@@%%:;;;. \n\
+                          ...;%@@@@@%%:;;;;,.." << std::endl;
         outPutFile.close();
     }
     catch (std::exception &ex)

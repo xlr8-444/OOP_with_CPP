@@ -76,6 +76,7 @@ void Bureaucrat::signForm(AForm &form) {
 
 void Bureaucrat::executeForm(AForm const &form) const {
     try {
+        form.ExecutionCheck(*this);
         form.execute(*this);
         std::cout << "Bureaucrat : " << name << " executed " << form.getName() << std::endl;
     }

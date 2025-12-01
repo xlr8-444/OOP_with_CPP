@@ -12,7 +12,7 @@ RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other) : AFo
     std::cout << "copy constructor for RobotomyRequestForm has been called" << std::endl;
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other)
+RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &other)
 {
     std::cout << "copy assignment operator for RobotomyRequestForm has been called" << std::endl ;
     if (this != &other)
@@ -27,17 +27,11 @@ RobotomyRequestForm::~RobotomyRequestForm() {
     std::cout << "RobotomyRequestForm destructor called" << std::endl;
 }
 
-RobotomyRequestForm::execute(Bureaucrat const  &executor) const {
-    try {
-        AForm::ExecutionCheck(executor);
-        std::cout << ".....drilling noises...." << std::endl;
-        if (rand() % 2)
-            std::cout << target << " has been robotomized successfully!" << std::endl;
-        else
-            std::cout "Robotomy failed " << target << " could not be robotomized." << std::endl;
-    }
-    catch (std::exception &ex)
-    {
-        std::cout << "execte failed : " << ex.what() << std::endl;
-    }
+void RobotomyRequestForm::execute(Bureaucrat const  &executor) const {
+    std::cout << ".....drilling noises...." << std::endl;
+    srand(time(NULL));  // check
+    if (rand() % 2)
+        std::cout << target << " has been robotomized successfully! by " << executor.getName() << std::endl;
+    else
+        std::cout << executor.getName() << " failed to robotomized " << target << std::endl;
 }

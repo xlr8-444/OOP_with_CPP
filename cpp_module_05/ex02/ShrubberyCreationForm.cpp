@@ -1,7 +1,7 @@
 
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), target("unkonwn") {
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), target("unknown") {
     std::cout << "default constructor for ShrubberyCreationForm has ben called" << std::endl;
 }
 
@@ -27,45 +27,39 @@ ShrubberyCreationForm::~ShrubberyCreationForm() {
 }
 
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const {
-    try {
-        AForm::ExecutionCheck(executor);
-        std::string fileName = target + "_shrubbery";
-        std::ofstream outPutFile(fileName.c_str());
-        if (!outPutFile) {
-            throw std::runtime_error("Failed to open file");
-        }
-        outPutFile << "                                                         .\n\
-                                              .         ;  \n\
-                 .              .              ;%     ;;   \n\
-                   ,           ,                :;%  %;   \n\
-                    :         ;                   :;%;'     .,   \n\
-           ,.        %;     %;            ;        %;'    ,;\n\
-             ;       ;%;  %%;        ,     %;    ;%;    ,%'\n\
-              %;       %;%;      ,  ;       %;  ;%;   ,%;' \n\
-               ;%;      %;        ;%;        % ;%;  ,%;'\n\
-                `%;.     ;%;     %;'         `;%%;.%;'\n\
-                 `:;%.    ;%%. %@;        %; ;@%;%'\n\
-                    `:%;.  :;bd%;          %;@%;'\n\
-                      `@%:.  :;%.         ;@@%;'   \n\
-                        `@%.  `;@%.      ;@@%;         \n\
-                          `@%%. `@%%    ;@@%;        \n\
-                            ;@%. :@%%  %@@%;       \n\
-                              %@bd%%%bd%%:;     \n\
-                                #@%%%%%:;;\n\
-                                %@@%%%::;\n\
-                                %@@@%(o);  . '         \n\
-                                %@@@o%;:(.,'         \n\
-                            `.. %@@@o%::;         \n\
-                               `)@@@o%::;         \n\
-                                %@@(o)::;        \n\
-                               .%@@@@%::;         \n\
-                               ;%@@@@%::;.          \n\
-                              ;%@@@@%%:;;;. \n\
-                          ...;%@@@@@%%:;;;;,.." << std::endl;
-        outPutFile.close();
+    (void)executor;
+    std::string fileName = target + "_shrubbery";
+    std::ofstream outPutFile(fileName.c_str());
+    if (!outPutFile) {
+        throw std::runtime_error("Failed to open file");
     }
-    catch (std::exception &ex)
-    {
-        std::cout << "execte failed : " << ex.what() << std::endl;
-    }
+    outPutFile << "                                                         .\n\
+                                          .         ;  \n\
+             .              .              ;%     ;;   \n\
+               ,           ,                :;%  %;   \n\
+                :         ;                   :;%;'     .,   \n\
+       ,.        %;     %;            ;        %;'    ,;\n\
+         ;       ;%;  %%;        ,     %;    ;%;    ,%'\n\
+          %;       %;%;      ,  ;       %;  ;%;   ,%;' \n\
+           ;%;      %;        ;%;        % ;%;  ,%;'\n\
+            `%;.     ;%;     %;'         `;%%;.%;'\n\
+             `:;%.    ;%%. %@;        %; ;@%;%'\n\
+                `:%;.  :;bd%;          %;@%;'\n\
+                  `@%:.  :;%.         ;@@%;'   \n\
+                    `@%.  `;@%.      ;@@%;         \n\
+                      `@%%. `@%%    ;@@%;        \n\
+                        ;@%. :@%%  %@@%;       \n\
+                          %@bd%%%bd%%:;     \n\
+                            #@%%%%%:;;\n\
+                            %@@%%%::;\n\
+                            %@@@%(o);  . '         \n\
+                            %@@@o%;:(.,'         \n\
+                        `.. %@@@o%::;         \n\
+                           `)@@@o%::;         \n\
+                            %@@(o)::;        \n\
+                           .%@@@@%::;         \n\
+                           ;%@@@@%::;.          \n\
+                          ;%@@@@%%:;;;. \n\
+                      ...;%@@@@@%%:;;;;,.." << std::endl;
+    outPutFile.close();
 }

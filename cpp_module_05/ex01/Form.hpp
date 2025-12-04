@@ -9,7 +9,7 @@ class Bureaucrat;// Forward declaration
 class Form {
     private : 
         const std::string name;
-        bool isIsSigned;
+        bool isSigned;
         const int gradeToSign;
         const int gradeToExecute;
     public :
@@ -30,7 +30,6 @@ class Form {
         class GradeTooLowException : public std::exception {
             public :
                 const char *what() const throw() ;
-                }
         };
 };
 

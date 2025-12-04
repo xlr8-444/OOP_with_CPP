@@ -9,7 +9,7 @@ class Bureaucrat;// Forward declaration
 class AForm {
     private : 
         const std::string name;
-        bool isIsSigned;
+        bool isSigned;
         const int gradeToSign;
         const int gradeToExecute;
     public :
@@ -35,8 +35,8 @@ class AForm {
             public : 
                 const char *what () const throw();
         };
-        virtual void execute(Bureaucrat const & executor) const = 0;
-        void ExecutionCheck(Bureaucrat const & executor) const;
+        virtual void execute(Bureaucrat const &executor) const = 0;
+        void ExecutionCheck(Bureaucrat const &executor) const;
 };
 
 std::ostream &operator<<(std::ostream &os, const AForm &form);

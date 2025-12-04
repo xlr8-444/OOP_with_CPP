@@ -1,11 +1,11 @@
 #include "Form.hpp"
 
-Form::Form() : name("unknown"), isIsSigned(false), gradeToSign(150), gradeToExecute(150) {
+Form::Form() : name("unknown"), isSigned(false), gradeToSign(150), gradeToExecute(150) {
     std::cout << "Default constructor for Form called" << std::endl;
 }
 
 Form::Form(const std::string &name, int gradeToSign, int gradeToExecute) : 
-    name(name), isIsSigned(false), gradeToSign(gradeToSign), gradeToExecute(gradeToExecute) {
+    name(name), isSigned(false), gradeToSign(gradeToSign), gradeToExecute(gradeToExecute) {
     std::cout << "Parameterized constructor for Form " << name << " called" << std::endl;
     if (gradeToSign < 1 || gradeToExecute < 1)
         throw GradeTooHighException();
@@ -14,15 +14,15 @@ Form::Form(const std::string &name, int gradeToSign, int gradeToExecute) :
 }
 
 Form::Form(const Form &other)
-    : name(other.name), isIsSigned(other.isIsSigned),
+    : name(other.name), isSigned(other.isSigned),
       gradeToSign(other.gradeToSign), gradeToExecute(other.gradeToExecute) {
     std::cout << "Copy constructor for Form " << name << " called" << std::endl;
 }
 
 Form &Form::operator=(const Form &other) {
-    std::cout << "Assignment operator for Form " << name << " called" << std::endl;
+    std::cout << "copy Assignment operator for Form " << name << " called" << std::endl;
     if (this != &other) {
-        this->isIsSigned = other.isIsSigned;
+        this->isSigned = other.isSigned;
     }
     return *this;
 }
@@ -36,7 +36,7 @@ std::string Form::getName() const {
 }
 
 bool Form::getIsSigned() const {
-    return isIsSigned;
+    return isSigned;
 }
 
 int Form::getGradeToSign() const {
@@ -61,7 +61,7 @@ std::ostream &operator<<(std::ostream &os, const Form &form) {
 
 void Form::beSigned(const Bureaucrat &bureaucrat) {
     if (bureaucrat.getGrade() <= getGradeToSign())
-        isIsSigned = true;
+        isSigned = true;
     else
         throw GradeTooLowException();
 }

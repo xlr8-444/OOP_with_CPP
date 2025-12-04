@@ -8,8 +8,11 @@ Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name) {
     std::cout << "Parameterized constructor for Bureaucrat " << name << " called" << std::endl;
     if (grade < 1)
         throw GradeTooHighException();
-    else if (grade > 150)
+    else if (grade > 150) //unwinding the stack
         throw GradeTooLowException();
+        // If an exception is thrown inside a constructor:
+        //  The object is considered not constructed
+        // C++ will destroy only fully-constructed members (in your case name).
     this->grade = grade;
 }
 
@@ -21,7 +24,7 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &other)
 {
     std::cout << "Copy assignment operator for Bureaucrat called" << std::endl;
     if (this != &other)
-        this->grade = other.grade;
+        this->grade = RobotomyRequestForm.grade;
     return *this;
 }
 

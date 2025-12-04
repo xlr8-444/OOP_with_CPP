@@ -1,6 +1,6 @@
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72 , 45) , target("unkonown") {
+RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72 , 45) , target("unknown") {
     std::cout << "default constructor for RobotomyRequestForm has been called" << std::endl;
 }
 
@@ -8,7 +8,7 @@ RobotomyRequestForm::RobotomyRequestForm(const std::string &target) : AForm("Rob
     std::cout << "RobotomyRequestForm parameterized constructor has been called" << std::endl ;
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other) : AForm(other) {
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &other) : AForm(other), target(other.target) {
     std::cout << "copy constructor for RobotomyRequestForm has been called" << std::endl;
 }
 
@@ -29,7 +29,7 @@ RobotomyRequestForm::~RobotomyRequestForm() {
 
 void RobotomyRequestForm::execute(Bureaucrat const  &executor) const {
     std::cout << ".....drilling noises...." << std::endl;
-    srand(time(NULL));  // check
+    srand(time(NULL));
     if (rand() % 2)
         std::cout << target << " has been robotomized successfully! by " << executor.getName() << std::endl;
     else

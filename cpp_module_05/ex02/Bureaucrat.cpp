@@ -81,6 +81,6 @@ void Bureaucrat::executeForm(AForm const &form) const {
         std::cout << "Bureaucrat : " << name << " executed " << form.getName() << std::endl;
     }
     catch (std::exception &ex) {
-        std::cout << "Bureaucrat : " << name << " couldn't execute " << form.getName() << " because " << ex.what() << std::endl;
+        std::cout << "Bureaucrat : " << name << " couldn't execute " << form.getName() << " because : " << ex.what() << std::endl;
     }
 }

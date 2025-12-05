@@ -1,5 +1,7 @@
+
 #include "Bureaucrat.hpp"
 #include "Form.hpp"
+
 Bureaucrat::Bureaucrat() : name("unknown"), grade(150) {
     std::cout << "Default constructor for Bureaucrat called" << std::endl;
 }

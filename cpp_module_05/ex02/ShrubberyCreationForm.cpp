@@ -26,12 +26,16 @@ ShrubberyCreationForm::~ShrubberyCreationForm() {
     std::cout << "ShrubberyCreationForm destructor called" << std::endl;
 }
 
+const char *ShrubberyCreationForm::FailedToOpenFile::what() const throw() {
+    return "Failed to open file";
+}
+
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const {
     (void)executor;
     std::string fileName = target + "_shrubbery";
     std::ofstream outPutFile(fileName.c_str());
     if (!outPutFile) {
-        throw std::runtime_error("Failed to open file");
+        throw FailedToOpenFile();
     }
     outPutFile << "                                                         .\n\
                                           .         ;  \n\

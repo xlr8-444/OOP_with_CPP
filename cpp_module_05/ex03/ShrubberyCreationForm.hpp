@@ -15,6 +15,10 @@ class ShrubberyCreationForm : public AForm {
     ShrubberyCreationForm(const ShrubberyCreationForm &other);
     ShrubberyCreationForm &operator=(const ShrubberyCreationForm &other);
     ~ShrubberyCreationForm();
+    class FailedToOpenFile : public std::exception {
+        public :
+            const char *what() const throw() ;
+    };
 };
 
 #endif

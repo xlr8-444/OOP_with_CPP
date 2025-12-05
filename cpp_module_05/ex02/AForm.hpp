@@ -1,8 +1,6 @@
 #ifndef FORM_HPP
 #define FORM_HPP
 
-#include <string>
-#include <iostream>
 #include "Bureaucrat.hpp" // Include Bureaucrat header for beSigned method
 class Bureaucrat;// Forward declaration
 

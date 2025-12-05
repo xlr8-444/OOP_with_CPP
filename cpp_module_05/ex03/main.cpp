@@ -1,5 +1,6 @@
-#include "Bureaucrat.hpp"
+
 #include "Intern.hpp"
+
 int main()
 {
     Intern someRandomIntern;
@@ -8,7 +9,7 @@ int main()
     AForm *AF2;
     AF2 = someRandomIntern.makeForm("Shrubbery Creation", "three");
     AForm *AF3;
-    AF3 = someRandomIntern.makeForm("Presidential Pardon", "mohamed");
+    AF3 = someRandomIntern.makeForm("Presidential Pardon", "ouarar");
     try {
         Bureaucrat b1("ouarar", 2);
         b1.signForm(*AF1);

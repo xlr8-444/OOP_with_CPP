@@ -1,6 +1,5 @@
 #include "Intern.hpp"
 
-
 FormType Intern::getFormType(const std::string &FormName) const {
     if (FormName == "robotomy request")
         return ROBOTOMY;
@@ -11,7 +10,15 @@ FormType Intern::getFormType(const std::string &FormName) const {
     return UNVALID;
 }
 
-AForm *Intern::makeForm(const std::string &FormName, const std::string &FormTarget) {
+Intern::Intern() {
+    std::cout << "Default constructor for Intern called" << std::endl;
+}
+
+Intern::~Intern() {
+    std::cout << "Destructor for Intern called" << std::endl;
+}
+
+AForm *Intern::makeForm(const std::string &FormName, const std::string &FormTarget) const {
     switch (getFormType(FormName))
     {
         case SHRUBBERY :

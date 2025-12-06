@@ -14,6 +14,17 @@ Intern::Intern() {
     std::cout << "Default constructor for Intern called" << std::endl;
 }
 
+Intern::Intern(const Intern &other) {
+    (void)other;
+    std::cout << "copy constructor for Intern has been called" << std::endl;
+}
+
+Intern &Intern::operator=(const Intern &other) {
+    (void)other;
+    std::cout << "copy assignment operator for Intern has been called" << std::endl;
+    return *this;
+}
+
 Intern::~Intern() {
     std::cout << "Destructor for Intern called" << std::endl;
 }

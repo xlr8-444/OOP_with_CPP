@@ -2,7 +2,6 @@
 #define FORM_HPP
 
 #include "Bureaucrat.hpp" // Include Bureaucrat header for beSigned method
-class Bureaucrat;// Forward declaration
 
 class AForm {
     private : 

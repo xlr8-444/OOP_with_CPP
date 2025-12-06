@@ -2,7 +2,7 @@
 #include "ShrubberyCreationForm.hpp"
 
 ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), target("unknown") {
-    std::cout << "default constructor for ShrubberyCreationForm has ben called" << std::endl;
+    std::cout << "default constructor for ShrubberyCreationForm has been called" << std::endl;
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string &target) : AForm("ShrubberyCreationForm", 145, 137), target(target) {

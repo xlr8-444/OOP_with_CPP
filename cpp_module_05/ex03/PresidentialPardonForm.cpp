@@ -1,15 +1,15 @@
 #include "PresidentialPardonForm.hpp"
 
 PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm", 25, 5), target("unknown") {
-    std::cout << "default constructor for PresidentialPardonForm has ben called" << std::endl;
+    std::cout << "default constructor for PresidentialPardonForm has been called" << std::endl;
 }
 
 PresidentialPardonForm::PresidentialPardonForm(const std::string &target) : AForm("PresidentialPardonForm", 25, 5), target(target) {
-    std::cout << "parameterized constructor for PresidentialPardonForm has ben called" << std::endl;
+    std::cout << "parameterized constructor for PresidentialPardonForm has been called" << std::endl;
 }
 
 PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &other) : AForm(other), target(other.target) {
-    std::cout << "copy constructor for PresidentialPardonForm has ben called" << std::endl;
+    std::cout << "copy constructor for PresidentialPardonForm has been called" << std::endl;
 }
 
 PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPardonForm &other) {

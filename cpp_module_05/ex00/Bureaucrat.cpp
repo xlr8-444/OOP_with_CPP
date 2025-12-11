@@ -50,7 +50,7 @@ void Bureaucrat::decrementGrade() {
 }
 
 std::ostream &operator<<(std::ostream &os, const Bureaucrat &Bureaucrat) {
-    os << Bureaucrat.getName() << ", bureaucrat grade " << Bureaucrat.getGrade();
+    os << Bureaucrat.getName() << ", bureaucrat grade " << Bureaucrat.getGrade() << ".";
     return os;
 }
 

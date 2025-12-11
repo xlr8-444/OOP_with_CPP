@@ -2,6 +2,9 @@
 #define ROBOTOMYREQUESTFORM_HPP
 
 #include "AForm.hpp"
+#include <cstdlib>  // for rand(), srand()
+#include <ctime>    // for time()
+
 
 class RobotomyRequestForm : public AForm {
     private:

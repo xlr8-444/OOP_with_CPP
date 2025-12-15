@@ -5,14 +5,8 @@
 
 #include <iostream>
 #include <string>
-// We use what() because the C++ standard requires it for all exceptions 
-// that inherit from std::exception.
 
-// we used throw() keyword to indicate that these functions do not throw exceptions.
-
-// we inherit from std::exception because the subject requires it  .
-
-class AForm; // Forward declaration
+class AForm;
 
 class Bureaucrat {
 private : 

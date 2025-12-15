@@ -15,7 +15,7 @@ OBJ = $(SRC:%.cpp=$(OBJDIR)/%.o)
 OBJDIR = obj
 NAME = bureaucrat
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXXFLAGS = -Wall -Wextra -Werror
 
 all : $(NAME)
 

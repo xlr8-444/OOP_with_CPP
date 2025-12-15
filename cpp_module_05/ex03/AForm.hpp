@@ -1,7 +1,7 @@
 #ifndef FORM_HPP
 #define FORM_HPP
 
-#include "Bureaucrat.hpp" // Include Bureaucrat header for beSigned method
+#include "Bureaucrat.hpp"
 
 class AForm {
     private : 
@@ -19,7 +19,7 @@ class AForm {
         bool getIsSigned() const;
         int getGradeToSign() const;
         int getGradeToExecute() const;
-        void beSigned(const Bureaucrat &bureaucrat);// use const reference
+        void beSigned(const Bureaucrat &bureaucrat);
         class GradeTooHighException : public std::exception {
             public :
                 const char *what() const throw() ;

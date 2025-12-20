@@ -13,7 +13,7 @@ SRC  = ScalarConverter.cpp main.cpp
 
 OBJ = $(SRC:%.cpp=$(OBJDIR)/%.o)
 OBJDIR = obj
-NAME = ScalarConverter
+NAME = convert
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 

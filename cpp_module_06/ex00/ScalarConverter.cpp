@@ -22,7 +22,7 @@ ScalarConverter::ScalarConverter(const ScalarConverter &other) {
 
 void print_char(double &value)
 {
-    std::cout << "char   : ";
+    std::cout << "char: ";
     if (std::isnan(value) || std::isinf(value) || value < 0 || value > 127)
         std::cout << "impossible" << std::endl;
     else if (!std::isprint(static_cast<char>(value)))
@@ -33,16 +33,17 @@ void print_char(double &value)
 
 void print_int(double &value)
 {
-    std::cout << "int    : ";
+    std::cout << "int: ";
     if (std::isnan(value) || std::isinf(value) || std::numeric_limits<int>::min() > value || std::numeric_limits<int>::max() < value)
         std::cout << "impossible" << std::endl;
-    std::cout << static_cast<int>(value) << std::endl;
+    else
+        std::cout << static_cast<int>(value) << std::endl;
 }
 
 
 void print_float(double &value)
 {
-    std::cout << "float  : " ;
+    std::cout << "float: " ;
     float f = static_cast<float>(value);
     if (std::isnan(f))
         std::cout << "nanf" << std::endl;
@@ -64,7 +65,7 @@ void print_float(double &value)
 
 void print_double(double &value)
 {
-    std::cout << "double : " ;
+    std::cout << "double: " ;
     if (std::isnan(value))
         std::cout << "nan" << std::endl;
     else if (std::isinf(value))
@@ -102,10 +103,10 @@ void ScalarConverter::convert(const std::string &str) {
             value = std::strtod(str.c_str(), &endptr);
             if (endptr == str.c_str() || (*endptr != 'f' && *endptr != '\0') || (*endptr == 'f' && *(endptr + 1) != '\0'))
             {
-                std::cout << "char   : impossible" << std::endl;
-                std::cout << "int    : impossible" << std::endl;
-                std::cout << "float  : impossible" << std::endl;
-                std::cout << "double : impossible" << std::endl;
+                std::cout << "char: impossible" << std::endl;
+                std::cout << "int: impossible" << std::endl;
+                std::cout << "float: impossible" << std::endl;
+                std::cout << "double: impossible" << std::endl;
                 return ;
             }   
         }

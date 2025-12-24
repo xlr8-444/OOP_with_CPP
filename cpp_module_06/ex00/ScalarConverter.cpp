@@ -34,7 +34,7 @@ void print_char(double &value)
 void print_int(double &value)
 {
     std::cout << "int: ";
-    if (std::isnan(value) || std::isinf(value) || std::numeric_limits<int>::min() > value || std::numeric_limits<int>::max() < value)
+    if (std::isnan(value) || std::isinf(value) || value < std::numeric_limits<int>::min()  || value > std::numeric_limits<int>::max())
         std::cout << "impossible" << std::endl;
     else
         std::cout << static_cast<int>(value) << std::endl;

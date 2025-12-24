@@ -2,11 +2,11 @@
 #define  SERIALiZER_HPP
 
 typedef unsigned long uintptr_t;
+
 #include <iostream>
 #include <string>
 
 #include "Data.hpp"
-
 
 class Serializer {
 private :

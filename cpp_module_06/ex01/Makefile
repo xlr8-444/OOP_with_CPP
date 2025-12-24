@@ -13,7 +13,7 @@ SRC  = Serializer.cpp main.cpp
 
 OBJ = $(SRC:%.cpp=$(OBJDIR)/%.o)
 OBJDIR = obj
-NAME = Serializer
+NAME = Serialization
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 

@@ -1,0 +1,26 @@
+// A template lets you write one piece of code 
+// that works with different data types.
+// Templates are compile-time features.
+#ifndef WHATEVER_HPP
+#define WHATEVER_HPP
+
+template <typename T>
+void swap(T &a, T &b)
+{
+    T swap = a;
+    a = b;
+    b = swap;
+}
+
+template <typename T>
+T min(T a, T b)
+{
+    return (b > a ? a : b);
+}
+
+template <typename T>
+T max(T a, T b)
+{
+    return (a > b ? a : b);
+}
+#endif

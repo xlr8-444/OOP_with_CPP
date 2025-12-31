@@ -34,7 +34,8 @@ void print_char(double &value)
 void print_int(double &value)
 {
     std::cout << "int: ";
-    if (std::isnan(value) || std::isinf(value) || value < std::numeric_limits<int>::min()  || value > std::numeric_limits<int>::max())
+    if (std::isnan(value) || std::isinf(value) || value < std::numeric_limits<int>::min() \
+     || value > std::numeric_limits<int>::max())
         std::cout << "impossible" << std::endl;
     else
         std::cout << static_cast<int>(value) << std::endl;
@@ -84,6 +85,19 @@ void print_double(double &value)
     }
 }
 
+/*
+NUN in float (same gos for double )
+Sign bit: 1 bit (can be 0 or 1)
+Exponent: 8 bits (all 1s = 11111111)
+Mantissa: 23 bits (non-zero)
+1 11111111 101000000000...
+
+same as nun but the mantissa = 0
+0 11111111 000000...
+0 pos
+1 nega
+*/
+
 void ScalarConverter::convert(const std::string &str) {
     double value = 0.0;
 
@@ -112,7 +126,7 @@ void ScalarConverter::convert(const std::string &str) {
         }
     }
     print_char(value);
-    print_int(value);    
+    print_int(value);
     print_float(value);
     print_double(value);
 }

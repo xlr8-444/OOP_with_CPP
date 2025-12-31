@@ -1,7 +1,7 @@
 #ifndef SERIALiZER_HPP
 #define  SERIALiZER_HPP
 
-typedef unsigned long uintptr_t;
+typedef unsigned long long uintptr_t;
 
 #include <iostream>
 #include <string>

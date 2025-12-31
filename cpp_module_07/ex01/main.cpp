@@ -12,6 +12,6 @@ int main()
     iter(i, sizeof(i)/ sizeof(i[0]), increment);
     iter(i, sizeof(i)/ sizeof(i[0]), printer);
     std::cout << "_________________" << std::endl;
-    iter(i, sizeof(i)/ sizeof(i[0]), decrement);
-    iter(i, sizeof(i)/ sizeof(i[0]), printer);
+    const int j[] = {1, 2, 3, 4, 5, 6};
+    iter(j, sizeof(j)/ sizeof(j[0]), printer);  
 }

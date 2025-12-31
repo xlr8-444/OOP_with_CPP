@@ -15,7 +15,7 @@ class ScalarConverter {
         ScalarConverter &operator=(const ScalarConverter &other);
         ScalarConverter(const ScalarConverter &other);
     public :
-        static void convert(const std::string &str);
+        static void convert(const std::string &str);  
 };
 
     void print_char(double &value);

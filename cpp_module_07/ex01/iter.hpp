@@ -11,6 +11,7 @@ void iter(T *addr, const size_t length, void (f)(T &))
     for (size_t i = 0; i < length ; i++)
         f(addr[i]);
 }
+
 template <typename T>
 void printer(T &element)
 {

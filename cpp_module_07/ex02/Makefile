@@ -22,7 +22,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	@$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-$(OBJDIR)/%.o : %.cpp Array.hpp
+$(OBJDIR)/%.o : %.cpp Array.hpp Array.tpp
 	@mkdir -p $(OBJDIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@

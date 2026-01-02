@@ -12,6 +12,6 @@ int main()
         }
     }
     catch (std::exception &ex) {
-        std::cout << "out of boundaries" << std::endl;
+        std::cout << ex.what() << std::endl;
     }
 }

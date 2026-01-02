@@ -1,24 +1,25 @@
 #include "Array.hpp"
 
 template <typename T>
-Array<T>::Array() : element(NULL),  element_size(0) {
+Array<T>::Array() : element_size(0) {
     std::cout << "Default constructor called\n" ;
+    element = new T[0]();
 }
 
-//new int[n]() → memory allocated, values initialized to 0
 template <typename T>
 Array<T>::Array(unsigned int n) {
-    element = new T[n]();// default-initialize all elements
-     element_size = n;
+    std::cout << "parameterized costructor called\n";
+    element = new T[n]();
+    element_size = n;
 }
 
 template <typename T>
 Array<T>::Array(const Array &other) {
     std::cout << "copy constructor called\n" ;
     element = new T[other. element_size]();
-    for (unsigned int i = 0; i < other. element_size; i++)
+    for (unsigned int i = 0; i < other.element_size; i++)
         element[i] = other.element[i];
-     element_size = other. element_size;
+    element_size = other. element_size;
 }
 
 template <typename T>
@@ -28,11 +29,9 @@ Array<T> &Array<T>::operator=(const Array &other)
     if (this != &other)
     {
         delete[] element;
-        if (other.element_size > 0) {
-            element = new T[other.element_size]();
-            for (unsigned int i = 0; i < other. element_size; i++)
-                element[i] = other.element[i];
-        }
+        element = new T[other.element_size]();
+        for (unsigned int i = 0; i < other.element_size; i++)
+            element[i] = other.element[i];
         element_size = other.element_size;
     }
     return *this;
@@ -46,12 +45,12 @@ unsigned int Array<T>::size() {
 template <typename T>
 Array<T>::~Array() {
     std::cout << "destructor called\n" ;
-    delete[] element; // delete[] NULL is SAFE
+    delete[] element;
 }
 
 template <typename T>
 T &Array<T>::operator[](unsigned int index) {
     if (index >= element_size)
-        throw std::exception();
+        throw std::out_of_range("Index out of range");
     return element[index];
 }

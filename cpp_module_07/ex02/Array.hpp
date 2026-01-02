@@ -18,5 +18,8 @@ public :
     T &operator[](unsigned int index);
     unsigned int size();
 };
+
 #include "Array.tpp"
+
+
 #endif

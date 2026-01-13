@@ -1,12 +1,17 @@
 #include "Array.hpp"
 
-
 int main()
 {
-    Array<int> ptr(10);
     try {
-        int i = 0;
-        while (1) {
+        unsigned int size = 10 ; 
+         Array<int> ptr(size);
+        unsigned int i = 0;
+        while (i < size) {
+            ptr[i] = i * i;
+            i++;
+        }
+        i = 0;
+        while (i < size) {
             std::cout << ptr[i] << std::endl;
             i++;
         }

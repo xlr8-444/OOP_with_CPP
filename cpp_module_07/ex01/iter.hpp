@@ -4,18 +4,33 @@
 #include "iostream"
 
 template <typename T>
-void iter(T *addr, const size_t length, void (f)(T &))
+void iter(T *addr, const size_t length, void (*f)( T &))
 {
-    if (!addr || !f)
+    if (!addr)
         return ;
     for (size_t i = 0; i < length ; i++)
         f(addr[i]);
 }
 
 template <typename T>
-void printer(T &element)
+void iter(const T *addr, const size_t length, void (*f)(const T &))
 {
-    std::cout << element << std::endl;
+    if (!addr)
+        return ;
+    for (size_t i = 0; i < length ; i++)
+        f(addr[i]);
+}
+
+template <typename T>
+void printer(const T &element)
+{
+    std::cout << "{" << element << "} ";
+}
+
+template <typename T>
+void printer( T &element)
+{
+    std::cout << "{" << element << "} ";
 }
 
 template <typename T>

@@ -16,9 +16,9 @@ public :
     Array(const Array &other);
     Array &operator=(const Array &other);
     T &operator[](unsigned int index);
-    unsigned int size();
+    const T &operator[](unsigned int index) const;
+    unsigned int size() const;
 };
-
 #include "Array.tpp"
 
 

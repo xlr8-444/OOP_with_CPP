@@ -19,7 +19,7 @@ Array<T>::Array(const Array &other) {
     element = new T[other. element_size]();
     for (unsigned int i = 0; i < other.element_size; i++)
         element[i] = other.element[i];
-    element_size = other. element_size;
+    element_size = other.element_size;
 }
 
 template <typename T>
@@ -38,7 +38,7 @@ Array<T> &Array<T>::operator=(const Array &other)
 }
 
 template <typename T>
-unsigned int Array<T>::size() {
+unsigned int Array<T>::size() const {
     return  element_size;
 }
 
@@ -50,6 +50,13 @@ Array<T>::~Array() {
 
 template <typename T>
 T &Array<T>::operator[](unsigned int index) {
+    if (index >= element_size)
+        throw std::out_of_range("Index out of range");
+    return element[index];
+}
+
+template <typename T>
+const T &Array<T>::operator[](unsigned int index) const {
     if (index >= element_size)
         throw std::out_of_range("Index out of range");
     return element[index];

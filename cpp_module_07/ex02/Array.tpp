@@ -61,3 +61,4 @@ const T &Array<T>::operator[](unsigned int index) const {
         throw std::out_of_range("Index out of range");
     return element[index];
 }
+

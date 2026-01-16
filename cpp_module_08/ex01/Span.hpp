@@ -4,6 +4,8 @@
 #include <stdexcept>
 #include <exception>
 #include <vector>
+#include <list>
+#include <deque>
 #include <iostream>
 #include <ostream>
 #include <algorithm>
@@ -20,8 +22,23 @@ public :
     Span &operator=(const Span &other);
     ~Span();
     void addNumber(int numToAdd);
-    int shortestSpan();
-    int longestSpan();
+    int shortestSpan() const ;
+    int longestSpan() const;
+    template <typename ET>
+    void fillStack(ET start, ET end);
+    void printer();
 };
+
+template <typename ET>
+void Span::fillStack(ET start, ET end) {
+
+    size_t range = std::distance(start, end);
+    if (range + nums.size() > element_size)
+        throw std::out_of_range("container doesn't have enough capacity");
+    while (start != end) {
+        nums.push_back(*start);
+        start++;
+    }
+}
 
 #endif

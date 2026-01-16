@@ -16,6 +16,8 @@ int main() {
         std::cout << ex.what() << std::endl;
     }
     v.pop_back();
+    for (std::vector<int>::iterator i = v.begin(); i != v.end(); i++)
+        std::cout << *i << std::endl;
     try {
         std::vector<int>::iterator i = easyfind(v, 4) ;
         std::cout << *i << std::endl;

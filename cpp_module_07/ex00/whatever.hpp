@@ -1,6 +1,3 @@
-// A template lets you write one piece of code 
-// that works with different data types.
-// Templates are compile-time features.
 #ifndef WHATEVER_HPP
 #define WHATEVER_HPP
 #include <iostream>

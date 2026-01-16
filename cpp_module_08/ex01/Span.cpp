@@ -39,7 +39,7 @@ void Span::addNumber(int numToAdd)
     nums.push_back(numToAdd);
 }
 
-int Span::shortestSpan()
+int Span::shortestSpan() const
 {
     if (nums.size() < 2)
         throw std::out_of_range("you need at least 2 elements");
@@ -56,7 +56,7 @@ int Span::shortestSpan()
     return smallesSpan;
 }
 
-int Span::longestSpan()
+int Span::longestSpan() const
 {
     if (nums.size() < 2)
         throw std::out_of_range("you need at least 2 elements");
@@ -66,4 +66,11 @@ int Span::longestSpan()
     first = tmp[tmp.size() - 1];
     second = tmp[0];
     return (first - second);
+}
+
+void Span::printer() {
+    for (std::vector<int>::iterator i = nums.begin() ; i!= nums.end(); i++) {
+        std::cout << "{ "<< *i << " }";
+    }
+    std::cout << std::endl;
 }

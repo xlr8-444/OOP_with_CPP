@@ -4,7 +4,7 @@ int main()
 {
     try {
         unsigned int size = 10 ; 
-         Array<int> ptr(size);
+        Array<int> ptr(size);
         unsigned int i = 0;
         while (i < size) {
             ptr[i] = i * i;

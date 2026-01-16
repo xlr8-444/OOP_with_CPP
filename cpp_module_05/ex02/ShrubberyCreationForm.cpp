@@ -16,7 +16,7 @@ ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm & other
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm & other) {
     std::cout << "copy assignment operator for ShrubberyCreationForm has been called" << std::endl;
     if (this != &other) {
-        AForm::operator=(other);
+           
         this->target = other.target;
     }
     return *this;
@@ -31,6 +31,7 @@ const char *ShrubberyCreationForm::FailedToOpenFile::what() const throw() {
 }
 
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const {
+
     (void)executor;
     std::string fileName = target + "_shrubbery";
     std::ofstream outPutFile(fileName.c_str());

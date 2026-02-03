@@ -25,19 +25,27 @@
 // v.erase(first, last);        // erase range
 
 
-
 int main() {
-    std::vector<int> v;
     int min = 0;
-    int max = 10;
-    int random_number = 55;
+    int max = 100;
+    int number_to_find = 55;
+    std::cout << "the number we look for : " << number_to_find << std::endl;
+    std::cout << "the range " << min << " <= X < "<< max << std::endl;
+    std::vector<int> v;
     for (int i = min; i < max; i++)
         v.push_back(i);
     try {
-        std::cout << "the number we look for : " << random_number << std::endl;
-        std::cout << "the range " << min << " <= x <= "<< max << std::endl;
-        std::vector<int>::iterator i = easyfind(v , random_number) ;
-        std::cout << "the number " << *i << " was fould" << std::endl;
+        std::vector<int>::iterator i = easyfind(v , number_to_find) ;
+        std::cout << "the number " << *i << " was found" << std::endl;
+    }
+    catch (std::exception &ex) {
+        std::cout << ex.what() << std::endl;
+    }
+    std::list<int> lis;
+    lis.insert(lis.begin(), min, max);
+    try {
+        std::list<int>::iterator i = easyfind(lis, number_to_find);
+        std::cout << "the number " << *i << " was found" << std::endl;
     }
     catch (std::exception &ex) {
         std::cout << ex.what() << std::endl;

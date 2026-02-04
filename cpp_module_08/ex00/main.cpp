@@ -42,7 +42,8 @@ int main() {
         std::cout << ex.what() << std::endl;
     }
     std::list<int> lis;
-    lis.insert(lis.begin(), min, max);
+    for (int i = min; i < max; i++)
+        lis.push_back(i);
     try {
         std::list<int>::iterator i = easyfind(lis, number_to_find);
         std::cout << "the number " << *i << " was found" << std::endl;

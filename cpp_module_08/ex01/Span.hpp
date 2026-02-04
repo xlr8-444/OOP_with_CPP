@@ -13,7 +13,7 @@
 
 class Span {
 private : 
-    std::vector<int> nums;
+    std::vector<long long int> nums;
     unsigned int element_size;
 public :
     Span();
@@ -22,8 +22,8 @@ public :
     Span &operator=(const Span &other);
     ~Span();
     void addNumber(int numToAdd);
-    int shortestSpan() const ;
-    int longestSpan() const;
+    long long int shortestSpan() const ;
+    long long int longestSpan() const;
     template <typename ET>
     void fillStack(ET start, ET end);
     void printer();

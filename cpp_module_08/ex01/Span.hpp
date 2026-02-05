@@ -32,13 +32,12 @@ public :
 template <typename ET>
 void Span::fillStack(ET start, ET end) {
 
-    size_t range = std::distance(start, end);
+    long long int range = std::distance(start, end);
+    if (range < 0)
+        throw std::out_of_range("invalid iterator range");
     if (range + nums.size() > element_size)
         throw std::out_of_range("container doesn't have enough capacity");
-    while (start != end) {
-        nums.push_back(*start);
-        start++;
-    }
+    nums.insert(nums.end(), start, end);
 }
 
 #endif

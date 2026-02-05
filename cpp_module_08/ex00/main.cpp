@@ -25,6 +25,7 @@
 // v.erase(first, last);        // erase range
 
 
+// 
 int main() {
     int min = 0;
     int max = 100;

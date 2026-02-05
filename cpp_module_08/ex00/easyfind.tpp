@@ -5,9 +5,8 @@
 
 template <typename T, typename I>
 typename T::iterator easyfind(T &a, I b) {
-    for (typename T::iterator i = a.begin(); i != a.end(); i++) {
-        if (*i == b)
-            return i;
-    }
-    throw std::out_of_range("Value not found");
+    typename T::iterator it = std::find(a.begin(), a.end(), b);
+    if (it == a.end())
+        throw std::out_of_range("Value not found");
+    return it;
 }

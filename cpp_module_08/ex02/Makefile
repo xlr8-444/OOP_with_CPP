@@ -21,7 +21,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	@$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-$(OBJDIR)/%.o : %.cpp MutantStack.hpp MutantStack.tpp
+$(OBJDIR)/%.o : %.cpp MutantStack.hpp
 	@mkdir -p $(OBJDIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@

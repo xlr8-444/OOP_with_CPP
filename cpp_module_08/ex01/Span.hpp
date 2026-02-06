@@ -31,7 +31,6 @@ public :
 
 template <typename ET>
 void Span::fillStack(ET start, ET end) {
-
     long long int range = std::distance(start, end);
     if (range < 0)
         throw std::out_of_range("invalid iterator range");

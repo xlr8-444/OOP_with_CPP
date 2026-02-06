@@ -37,13 +37,16 @@ int main()
 {
     // Vector
     std::vector<long long int> vec;
-    long long int start = -100;
-    long long int end = 100;
+    long long int start = 0;
+    long long int end = 5;
+    srand(time(NULL));
     for (long long int i = start ; i < end; i++)
-        vec.push_back(i);
+        vec.push_back(rand());
     Span sp(end - start);
+    Span l;
+    l = sp;
     try {    
-        sp.fillStack(vec.end(), vec.begin());
+        sp.fillStack(vec.begin(), vec.end());
         sp.printer();
         std::cout << sp.shortestSpan() << std::endl;
         std::cout << sp.longestSpan() << std::endl;

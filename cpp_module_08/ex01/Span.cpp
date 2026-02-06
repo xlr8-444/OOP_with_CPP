@@ -3,7 +3,7 @@
 Span::Span() : element_size(10000) {
 }
 
-Span::Span(unsigned int size) : element_size(size){
+Span::Span(unsigned int size) : element_size(size) {
 }
 
 Span::Span(const Span &other) {

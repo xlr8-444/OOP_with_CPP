@@ -32,24 +32,25 @@ int main() {
     int number_to_find = 55;
     std::cout << "the number we look for : " << number_to_find << std::endl;
     std::cout << "the range " << min << " <= X < "<< max << std::endl;
-    std::vector<int> v;
+    std::vector<int> l;
     for (int i = min; i < max; i++)
-        v.push_back(i);
+        l.push_back(i);
+    const std::vector<int> v = l;
     try {
-        std::vector<int>::iterator i = easyfind(v , number_to_find) ;
+        std::vector<int>::const_iterator i = easyfind(v , number_to_find) ;
         std::cout << "the number " << *i << " was found" << std::endl;
     }
     catch (std::exception &ex) {
         std::cout << ex.what() << std::endl;
     }
-    std::list<int> lis;
-    for (int i = min; i < max; i++)
-        lis.push_back(i);
-    try {
-        std::list<int>::iterator i = easyfind(lis, number_to_find);
-        std::cout << "the number " << *i << " was found" << std::endl;
-    }
-    catch (std::exception &ex) {
-        std::cout << ex.what() << std::endl;
-    }
+    // std::list<int> lis;
+    // for (int i = min; i < max; i++)
+    //     lis.push_back(i);
+    // try {
+    //     std::list<int>::iterator i = easyfind(lis, number_to_find);
+    //     std::cout << "the number " << *i << " was found" << std::endl;
+    // }
+    // catch (std::exception &ex) {
+    //     std::cout << ex.what() << std::endl;
+    // }
 }

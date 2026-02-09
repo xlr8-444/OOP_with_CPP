@@ -5,7 +5,7 @@
 #include <stack>
 
 template <typename T>
-class MutantStack : public std::stack<T>{
+class MutantStack : public std::stack<T> {
 public :
     MutantStack() : std::stack<T>() {};
     MutantStack(const MutantStack &other) : std::stack<T>(other) {};

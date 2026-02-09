@@ -51,7 +51,7 @@ bool pars_date(std::string date) {
     int_year = std::atoi(str_year.c_str());
     if (int_year > 2026 || int_day < 1 || int_month < 1)
         return false;
-    if  ((int_year % 4 == 0 && int_year % 100 != 0) || (int_year % 400 == 0)) {
+    if  ((int_year % 400 == 0) || (int_year % 4 == 0 && int_year % 100 != 0)) {
         days_per_month[1] = 29;
     }
     if (days_per_month[int_month - 1] < int_day)

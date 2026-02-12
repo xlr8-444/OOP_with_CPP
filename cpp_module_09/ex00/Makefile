@@ -8,7 +8,7 @@ CYAN   	= \033[36m
 WHITE  	= \033[37m
 RESET	= \033[0m
 
-SRC = main.cpp #BitcoinExchange.cpp
+SRC = main.cpp BitcoinExchange.cpp
 OBJ_DIR = obj
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98

@@ -37,20 +37,20 @@ int main() {
         l.push_back(i);
     const std::vector<int> v = l;
     try {
-        std::vector<int>::const_iterator i = easyfind(v , number_to_find) ;
+        std::vector<int>::const_iterator i = easyfind(l , number_to_find) ;
         std::cout << "the number " << *i << " was found" << std::endl;
     }
     catch (std::exception &ex) {
         std::cout << ex.what() << std::endl;
     }
-    // std::list<int> lis;
-    // for (int i = min; i < max; i++)
-    //     lis.push_back(i);
-    // try {
-    //     std::list<int>::iterator i = easyfind(lis, number_to_find);
-    //     std::cout << "the number " << *i << " was found" << std::endl;
-    // }
-    // catch (std::exception &ex) {
-    //     std::cout << ex.what() << std::endl;
-    // }
+    std::list<int> lis;
+    for (int i = min; i < max; i++)
+        lis.push_back(i);
+    try {
+        std::list<int>::iterator i = easyfind(lis, number_to_find);
+        std::cout << "the number " << *i << " was found" << std::endl;
+    }
+    catch (std::exception &ex) {
+        std::cout << ex.what() << std::endl;
+    }
 }

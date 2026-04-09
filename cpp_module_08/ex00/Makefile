@@ -21,7 +21,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	@$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-$(OBJDIR)/%.o : %.cpp easyfind.hpp easyfind.tpp
+$(OBJDIR)/%.o : %.cpp easyfind.hpp
 	@mkdir -p $(OBJDIR)
 	@echo "$(BLUE)compiling....$(YELLOW)$<$(RESET)"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@

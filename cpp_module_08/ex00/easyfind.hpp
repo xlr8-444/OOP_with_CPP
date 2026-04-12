@@ -6,7 +6,7 @@
 #include <vector>
 #include <algorithm>
 #include <list>
-#include <map>000
+#include <map>
 #include <stdexcept>
 
 // dependent names.

@@ -18,7 +18,6 @@ PmergeMe::PmergeMe(char **av, int ac) {
     }
     vec.insert(vec.end(), deq.begin(), deq.end());
     vec_make_pairs(vec);
-    // print_before(vec);
 }
 
 PmergeMe::PmergeMe(const PmergeMe &other) {
@@ -75,19 +74,25 @@ void printer(std::vector<int> &vec) {
 }
 
 std::vector<int> Jacobsthal_sequence(int size) {
-    std::vector<int> v = {0, 1};
-    while (true) {
-        int num = v.front() + 2 * v.front().front();
-    }
+    std::vector<int> v;
+    v.push_back(0);
+    v.push_back(1);
 
+    while (true) {
+        int num = v[v.size() - 1] + 2 * v[v.size() - 2];
+        v.push_back(num);
+        if (num > size)
+            return v;
+    }
+    return v;
 }
 
 void PmergeMe::vec_make_pairs(std::vector<int> &vec) {
     std::vector<int> win;
     std::vector<int> lose;
-    if (vec.size() == 1)
+    if (vec.size() <= 1)
         return;
-    for (size_t i = 0; i < vec.size(); i+=2) {
+    for (size_t i = 0; i + 1 < vec.size(); i+=2) {
         if (vec[i] > vec[i + 1]) {
             win.push_back(vec[i]);
             if (i + 1 < vec.size())
@@ -98,13 +103,10 @@ void PmergeMe::vec_make_pairs(std::vector<int> &vec) {
             lose.push_back(vec[i]);
         }
     }
-    std::cout << "win\n";
-    printer(win);
-    std::cout << "lose\n";
-    printer(lose);
-    std::cout << "________________________________\n";
-    vec_make_pairs(win);
-    std::vector<int> Jacobseq = Jacobsthal_sequence(lose.size());
+    if (vec.size() % 2 != 0)
+        lose.push_back(vec.back());
+    // std::vector<int> Jacobseq = Jacobsthal_sequence(lose.size());
+    // printer(Jacobseq);
 
 }
 

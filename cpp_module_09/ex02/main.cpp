@@ -16,4 +16,5 @@ int main(int ac, char **av) {
     } catch (std::exception &ex) {
         std::cout << ex.what() << std::endl;
     }
+    std::string l;
 }

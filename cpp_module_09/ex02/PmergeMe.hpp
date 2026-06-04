@@ -3,9 +3,8 @@
 
 
 #include <iostream>
-
-#include <iostream>
-#include <sstream>
+#include <sys/time.h>
+#include <iomanip>
 #include <string>
 #include <cstdlib>
 #include <vector>
@@ -15,6 +14,8 @@
 #include <deque>
 class PmergeMe {
     private :
+        clock_t start;
+        clock_t end;
         std::vector<int> vec;
         std::deque<int> deq;
     public :
@@ -23,11 +24,11 @@ class PmergeMe {
         PmergeMe &operator=(const PmergeMe &other);
         ~PmergeMe();
         bool check_valid_input(std::string str);
-        void vec_make_pairs(std::vector<int> &vec);
+        void vector_merge_sort(std::vector<int> &vec);
+        // void deque_merge_sort(std::deque<int> &deq);
 
 };
-
-void print_before(std::vector<int> container);
-void print_after(std::vector<int> container);
+template <typename T>
+void printer(const T container, std::string status);
 
 #endif

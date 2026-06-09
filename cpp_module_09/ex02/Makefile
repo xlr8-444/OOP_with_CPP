@@ -11,7 +11,7 @@ RESET	= \033[0m
 SRC = main.cpp PmergeMe.cpp
 OBJ_DIR = obj
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXXFLAGS = -fsanitize=address -Wall -Wextra -Werror #-std=c++98
 CXX = c++
 NAME = PmergeMe
 

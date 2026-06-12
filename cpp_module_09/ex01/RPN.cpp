@@ -1,12 +1,29 @@
 #include "RPN.hpp"
 
-bool is_operator(std::string str) {
+RPN::RPN() {
+}
+
+RPN::RPN(const RPN &other) {
+    this->operator=(other);
+}
+
+RPN &RPN::operator=(const RPN &other) {
+    if (this != &other) {
+        Stack = other.Stack;
+    }
+    return *this;
+}
+
+RPN::~RPN() {
+}
+
+bool RPN::is_operator(std::string str) {
     if (str[0] == '+' || str[0] == '-' || str[0] == '/' || str[0] == '*')
         return true;
     return (false) ;
 }
 
-bool valid_input(std::string str) {
+bool RPN::valid_input(std::string str) {
     if (str.length() != 1)
         return (false);
     if (!std::isdigit(str[0]) && !is_operator(str))
@@ -14,7 +31,7 @@ bool valid_input(std::string str) {
     return true;
 }
 
-void calculation(std::stack<std::string> &Stack, std::string element) {
+void RPN::calculation(std::stack<std::string> &Stack, std::string element) {
     int num_1 = atoi(Stack.top().c_str());
     Stack.pop();
     int num_2 = atoi(Stack.top().c_str());
@@ -36,19 +53,15 @@ void calculation(std::stack<std::string> &Stack, std::string element) {
     }
     else if (element == "/") {
         std::ostringstream oss;
-        if (num_1 == 0) {
-            std::cout << "1 Error: => "<< num_1 << std::endl;
-            exit (1);
-        }
+        if (num_1 == 0)
+            throw std::runtime_error("Error: => can't divide by 0");
         oss << (num_2 / num_1);
         Stack.push(oss.str());
     }
 }
 
 
-void ft_rpn(char *av) {
-
-    std::stack<std::string> Stack;
+void RPN::ft_rpn(char *av) {
     std::string str = av;
     size_t num_of_elements = 0;
     while (true) {
@@ -56,19 +69,15 @@ void ft_rpn(char *av) {
         size_t start = str.find_first_not_of(' ');
         if (start == std::string::npos) break;
         size_t i = start;
-        while (str[i] != '\0' && str[i] != ' ') {
+        while (i < str.length() && str[i] != ' ') {
             i++;
             end++;
         }
         std::string element = str.substr(start, end);
-        if (!valid_input(element)) {
-            std::cout << "1 Error: => "<< element << std::endl;
-            exit (1);
-        }
-        if (Stack.size() < 2 && is_operator(element)) {
-            std::cout << "2 Error: => "<< element << std::endl;
-            exit (1);
-        }
+        if (!valid_input(element))
+            throw std::runtime_error("Error: => " + element);
+        if (Stack.size() < 2 && is_operator(element))
+            throw std::runtime_error("Error: => " + element);
         if (!is_operator(element))
             Stack.push(element);
         if (is_operator(element)) {
@@ -78,8 +87,7 @@ void ft_rpn(char *av) {
         str = str.substr(i);
     }
     if (Stack.size() != 1 || num_of_elements < 3) {
-        std::cout << "3 Error with the argumnet" << std::endl;
-        exit (1);
+        throw std::runtime_error("Error with the argumnet");
     }
     std::cout << Stack.top() << std::endl;
 }

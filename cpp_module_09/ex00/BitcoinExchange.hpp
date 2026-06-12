@@ -12,7 +12,7 @@
 class BitcoinExchange {
     private : 
         std::map<std::string , double> DataBase;
-        public : 
+    public : 
         BitcoinExchange();
         BitcoinExchange(const BitcoinExchange &other);
         ~BitcoinExchange();

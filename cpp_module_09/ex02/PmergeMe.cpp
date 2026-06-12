@@ -1,6 +1,8 @@
 #include "PmergeMe.hpp"
 
-PmergeMe::PmergeMe(char **av, int ac)
+PmergeMe::PmergeMe() {}
+
+void PmergeMe::sort(char **av, int ac)
 {
     // --- VECTOR ---
     gettimeofday(&start, NULL);
@@ -8,19 +10,19 @@ PmergeMe::PmergeMe(char **av, int ac)
     for (int i = 1; i < ac; i++)
     {
         if (!check_valid_input(av[i]))
-            throw std::runtime_error("1 Error : with the argumnet");
+            throw std::runtime_error("Error : with the argumnet");
         unsigned long long num = atoi(av[i]);
         if (num > INT_MAX)
-            throw std::runtime_error("2 Error : with the argumnet");
+            throw std::runtime_error("Error : with the argumnet");
         std::vector<int>::iterator it = std::find(vec.begin(), vec.end(), (int)num);
         if (it == vec.end())
             vec.push_back((int)num);
         else
-            throw std::runtime_error("3 Error : with the argumnet");
+            throw std::runtime_error("Error : with the argumnet");
     }
     vector_merge_sort(vec);
     gettimeofday(&end, NULL);
-    double elapsed = (end.tv_sec - start.tv_sec) * 1e6
+    long elapsed = (end.tv_sec - start.tv_sec) * 1e6
                + (end.tv_usec - start.tv_usec);
 
     std::cout << "Before: ";
@@ -48,15 +50,15 @@ PmergeMe::PmergeMe(char **av, int ac)
     for (int i = 1; i < ac; i++)
     {
         if (!check_valid_input(av[i]))
-            throw std::runtime_error("1 Error : with the argumnet");
+            throw std::runtime_error("Error : with the argumnet");
         unsigned long long num = atoi(av[i]);
         if (num > INT_MAX)
-            throw std::runtime_error("2 Error : with the argumnet");
+            throw std::runtime_error("Error : with the argumnet");
         std::deque<int>::iterator it = std::find(deq.begin(), deq.end(), (int)num);
         if (it == deq.end())
             deq.push_back((int)num);
         else
-            throw std::runtime_error("3 Error : with the argumnet");
+            throw std::runtime_error("Error : with the argumnet");
     }
     deque_merge_sort(deq);
     gettimeofday(&end, NULL);
@@ -70,19 +72,19 @@ PmergeMe::PmergeMe(char **av, int ac)
               << elapsed
               << " us"
               << std::endl;
-    if (!std::is_sorted(vec.begin(), vec.end())  ||
-    !std::is_sorted(deq.begin(), deq.end())  || size != vec.size()  || size != deq.size())
-        std::cout << "something went wrong\n";
-    else 
-        std::cout << "OK\n";
-    std::vector<int> temp = vec;
-    std::sort(temp.begin(), temp.end());
-    if (std::adjacent_find(temp.begin(), temp.end()) != temp.end())
-        std::cout << "has duplicates" << std::endl;
-    std::deque<int> temp_1 = deq;
-    std::sort(temp_1.begin(), temp_1.end());
-    if (std::adjacent_find(temp_1.begin(), temp_1.end()) != temp_1.end())
-        std::cout << "has duplicates" << std::endl;
+    // if (!std::is_sorted(vec.begin(), vec.end())  ||
+    // !std::is_sorted(deq.begin(), deq.end())  || size != vec.size()  || size != deq.size())
+    //     std::cout << "something went wrong\n";
+    // else 
+    //     std::cout << "OK\n";
+    // std::vector<int> temp = vec;
+    // std::sort(temp.begin(), temp.end());
+    // if (std::adjacent_find(temp.begin(), temp.end()) != temp.end())
+    //     std::cout << "has duplicates" << std::endl;
+    // std::deque<int> temp_1 = deq;
+    // std::sort(temp_1.begin(), temp_1.end());
+    // if (std::adjacent_find(temp_1.begin(), temp_1.end()) != temp_1.end())
+    //     std::cout << "has duplicates" << std::endl;
 }
 
 PmergeMe::PmergeMe(const PmergeMe &other)

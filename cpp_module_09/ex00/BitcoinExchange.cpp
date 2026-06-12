@@ -1,13 +1,11 @@
 #include "BitcoinExchange.hpp"
 
-
 BitcoinExchange::BitcoinExchange() {
 }
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange &other) {
     this->operator=(other);
 }
-
 
 BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other) {
     if (this != &other) {
@@ -17,9 +15,7 @@ BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &other) {
 }
 
 BitcoinExchange::~BitcoinExchange() {
-
 }
-
 
 bool BitcoinExchange::valid_character(std::string str) {
     int i = 0;
@@ -42,14 +38,11 @@ bool BitcoinExchange::is_str_digit(std::string str) {
     return (true);
 }
 
-
-
-
 bool BitcoinExchange::pars_date(std::string date) {
 
     int days_per_month[12] = {
         31,  // January
-        28,  // February (adjusted for leap year below)
+        28,  // February
         31,  // March
         30,  // April
         31,  // May
@@ -78,7 +71,7 @@ bool BitcoinExchange::pars_date(std::string date) {
     int_day = std::atoi(str_day.c_str());
     int_month = std::atoi(str_month.c_str());
     int_year = std::atoi(str_year.c_str());
-    if (int_year < 2008 || int_day < 1 || int_month < 1)
+    if (int_day < 1 || int_month < 1 || int_month > 12 || int_day > 31)
         return false;
     if  ((int_year % 400 == 0) || (int_year % 4 == 0 && int_year % 100 != 0)) {
         days_per_month[1] = 29;
@@ -88,18 +81,14 @@ bool BitcoinExchange::pars_date(std::string date) {
     return (true);
 }
 
-
-
 void BitcoinExchange::Exchange(std::string av) {
     std::ifstream file(av.c_str());
-    if (!file) {
-        std::cout << "Error: could not open file." << std::endl;
-        exit(1);
-    }
+    if (!file)
+        throw std::runtime_error("Error: could not open input file.");
     std::ifstream data_file("data.csv");
     if (!data_file) {
-        std::cout << "Error: could not open data_file file." << std::endl;
-        exit(1);
+        file.close();
+        throw std::runtime_error("Error: could not open data_file file.");
     }
     double price;
     std::string data_line, date,split_value;
@@ -112,6 +101,7 @@ void BitcoinExchange::Exchange(std::string av) {
         price  = std::strtod(split_value.c_str(), &endptr);
         DataBase[date] = price;
     }
+    date.erase(), split_value.erase();
     data_file.close();
     bool header = true;
     double amount;
@@ -128,40 +118,37 @@ void BitcoinExchange::Exchange(std::string av) {
             }
         }
         if (line.length() < 14 || !valid_character(line)) {
-            std::cout <<  "1 Error: bad input => " << line << std::endl;
+            std::cerr <<  "Error: bad input => " << line << std::endl;
             continue;
         }
-        int words_counter = 0;
-        int words = 0;
+        std::string leftover;
         std::istringstream input_line(line);
         input_line >> date >> in_between >> split_value;
-        while (input_line >> words)
-            words_counter++;
-        if (in_between != "|" || words_counter != 0) {
-            std::cout <<  "2 Error: bad input => " << line << std::endl;
+        if ((input_line >> leftover) || in_between != "|") {
+            std::cerr <<  "Error: bad input => " << line << std::endl;
             continue;
         }
         if (!pars_date(date)) {
-            std::cout <<  "3 Error: bad input => " << line << std::endl;
+            std::cerr <<  "Error: bad input => " << line << std::endl;
             continue;
         }
         char *endptr;
         amount  = std::strtod(split_value.c_str(), &endptr);
         if (*endptr != '\0') {
-            std::cout <<  "4 Error: bad input => " << line << std::endl;
-            continue ;        
+            std::cerr <<  "Error: bad input => " << line << std::endl;
+            continue ;
         }
         if (amount < 0 || split_value[0] == '-') {
-            std::cout <<  "5 Error: not a positive number." << std::endl;
+            std::cerr <<  "Error: not a positive number." << std::endl;
             continue;
         }
         if (amount > 1000) {
-            std::cout <<  "6 Error: too large number." << std::endl;
+            std::cerr <<  "Error: too large number." << std::endl;
             continue;
         }
         std::map<std::string, double>::iterator it = DataBase.upper_bound(date);
         if (it == DataBase.begin()) {
-            std::cout << "7 Error: no exchange rate available for date " << date << std::endl;
+            std::cerr << "Error: no exchange rate available for date " << date << std::endl;
             continue;
         }
         --it;

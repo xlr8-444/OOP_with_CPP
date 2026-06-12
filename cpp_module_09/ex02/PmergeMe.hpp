@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <deque>
 
-// the difference between the vecotr and deque :
+// the difference between the vector and deque :
 // first one is the way they read data , when you try to read data from those containers the cpu fetch if from 
 // ram wich is the slower memory to the cpu cach which is the fastest , and since those containers store data in different ways
 // the cpu fetch more data in case it was a vector because the elements are contiguous which is the opposite for deque ,
@@ -28,10 +28,11 @@ private:
     std::deque<int> deq;
 
 public:
-    PmergeMe(char **av, int ac);
+    PmergeMe();
     PmergeMe(const PmergeMe &other);
     PmergeMe &operator=(const PmergeMe &other);
     ~PmergeMe();
+    void sort(char **av, int ac);
     bool check_valid_input(std::string str);
     void vector_merge_sort(std::vector<int> &vec);
     void deque_merge_sort(std::deque<int> &deq);

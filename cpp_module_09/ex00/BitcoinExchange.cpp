@@ -95,6 +95,8 @@ void BitcoinExchange::Exchange(std::string av) {
     while(std::getline(data_file, data_line)) {
         if (data_line.length() == 0)
             continue ;
+        if (data_line == "date,exchange_rate")
+            continue;
         date = data_line.substr(0 , 10);
         split_value = data_line.substr(11, data_line.length() - 10);
         char *endptr;

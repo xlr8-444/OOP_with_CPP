@@ -9,10 +9,10 @@ void PmergeMe::sort(char **av, int ac)
     for (int i = 1; i < ac; i++)
     {
         if (!check_valid_input(av[i]))
-            throw std::runtime_error("Error : with the argumnet");
+            throw std::runtime_error(" 1 Error : with the argumnet");
         unsigned long long num = atoi(av[i]);
         if (num > INT_MAX)
-            throw std::runtime_error("Error : with the argumnet");
+            throw std::runtime_error(" 2 Error : with the argumnet");
         vec.push_back((int)num);
     }
     size_t size = vec.size();
@@ -244,7 +244,7 @@ void PmergeMe::vector_merge_sort(std::vector<int> &vec)
     for (size_t j = 2; j < jacob.size(); j++) {
         size_t from = jacob[j] < winers.size() ? jacob[j] : winers.size() - 1;
         size_t to = jacob[j - 1];
-        
+    
         for (size_t c = from; c >= to; c--) {
             if (!inserted[c]) {
                 std::vector<int>::iterator bound = std::lower_bound(vec.begin(), vec.end(), winers[c]);

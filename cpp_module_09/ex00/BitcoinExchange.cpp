@@ -56,7 +56,6 @@ bool BitcoinExchange::pars_date(std::string date) {
     };
     if (date.length() < 10)
         return false;
-    
     std::string str_day, str_month, str_year;
     str_year = date.substr(0, 4);
     if (date[4] != '-')
@@ -140,7 +139,7 @@ void BitcoinExchange::Exchange(std::string av) {
             std::cerr <<  "Error: bad input => " << line << std::endl;
             continue ;
         }
-        if (amount < 0 || split_value[0] == '-') {
+        if (amount < 0) {
             std::cerr <<  "Error: not a positive number." << std::endl;
             continue;
         }

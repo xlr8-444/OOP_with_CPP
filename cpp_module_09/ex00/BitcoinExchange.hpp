@@ -6,7 +6,6 @@
 #include <fstream>
 #include <sstream>
 #include <map>
-#include <map>
 #include <cstdlib>
 
 class BitcoinExchange {
